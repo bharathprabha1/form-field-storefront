@@ -1,0 +1,110 @@
+# Form & Field — Frontend Portfolio Suite (v4)
+
+An original, AI-assisted eCommerce frontend suite: HTML5/CSS3, Bootstrap 5, ES modules, jQuery AJAX, React 19, a design-to-code study, and optional commerce-platform source exercises.
+
+**[Live demo](https://form-field-storefront.recentbeaver16.chatgpt.site/)** · [React storefront](https://form-field-storefront.recentbeaver16.chatgpt.site/react/) · [Design study](https://form-field-storefront.recentbeaver16.chatgpt.site/design/) · [Public engineering evidence](https://form-field-storefront.recentbeaver16.chatgpt.site/evidence/) · [Job skills matrix](docs/JD_MATRIX.md) · [QA evidence](TESTING.md) · [Lighthouse report](docs/audits/lighthouse-mobile.html) · [Debugging notes](docs/DEVTOOLS.md)
+
+> Portfolio demonstration only: no real checkout, customer data collection, or backend payment integration.
+
+![1440px desktop storefront](docs/screenshots/1440px.png)
+
+## Features
+- Separate React catalogue with components, hooks, controlled filters, Fetch error/retry, persistent cart and recomputed shipping. The original jQuery implementation remains intact. Each implementation has its own cart storage.
+- Independent 1440 × 600 layered raster PSD and responsive semantic HTML implementation with measured geometry, reference image, actual capture and pixel difference.
+- Optional PHP/MySQL local catalogue, WordPress child theme and WooCommerce shortcode plugin, Shopify Liquid section, BigCommerce Stencil partial, Magento catalogue block. These are source exercises, not live platform stores.
+- Accessible product detail dialog with quantity validation, saved-item toggle and keyboard focus restoration.
+- Persistent wishlist and saved-only filter, plus responsive navigation available on narrow screens.
+- Delivery progress, estimated shipping fee and total with a $100 complimentary-delivery threshold.
+- Bootstrap 5.3.8 grid plus custom media queries; semantic HTML and keyboard-accessible shopping bag.
+- Modern JavaScript modules, ES6+ syntax, event delegation and jQuery 3.7.1 AJAX from `dist/data/products.json`.
+- Catalog loading, request error and retry states; search, category filtering, price/name sorting and empty-state handling.
+- Restricted catalog IDs and validated JSON structure; HTML escaping for dynamically displayed catalog text.
+- Persistent cart, quantity controls, computed totals and demo order review.
+- Separate compressed WebP product assets, intrinsic image dimensions, lazy-loaded catalog images and prioritized hero image.
+- Playwright regression tests; GitHub Actions QA and GitHub Pages deployment configurations.
+
+## Responsive design
+Actual screenshots at five widths (CSS pixels); click a link to view the full-resolution capture.
+
+| 320px | 375px | 768px | 1024px | 1440px |
+|---|---|---|---|---|
+| [Mobile XS](docs/screenshots/320px.png) | [Mobile](docs/screenshots/375px.png) | [Tablet](docs/screenshots/768px.png) | [Laptop](docs/screenshots/1024px.png) | [Desktop](docs/screenshots/1440px.png) |
+| 2 cards | 2 cards | 2 cards | 4 cards | 4 cards |
+
+<img src="docs/screenshots/375px.png" width="230" alt="375px mobile storefront">
+
+Custom breakpoints: 359px (full-width search/sort), 575px (stacked hero and mobile card layout), 991px (stacked catalog controls). Bootstrap uses `col-6 col-lg-3` for the two- to four-card transition at 992px. All five widths had zero horizontal overflow. [Product detail dialog](docs/screenshots/quick-view.png) and [shopping bag](docs/screenshots/shopping-bag.png) screenshots highlight the final interactions.
+
+## Measured quality (29 Dec 2026)
+| Metric | Result |
+|---|---:|
+| Lighthouse mobile performance | 97/100 |
+| Lighthouse accessibility | 100/100 |
+| Lighthouse best practices | 100/100 |
+| Lighthouse SEO | 100/100 |
+| Largest Contentful Paint | 2.3 s |
+| Total Blocking Time | 0 ms |
+| Cumulative Layout Shift | 0 |
+| Browser regression tests | 46/46 across Chromium and Firefox |
+| React Lighthouse performance | 95/100 |
+| React accessibility, best practices, SEO | 100/100 each |
+| React LCP | 2.5 s |
+
+Lighthouse 13.9.1, simulated mobile audit on a locally served copy of the same static files; scores may vary by hardware, network and host. Reports are saved under [docs/audits](docs/audits). These are automated audit scores, not a complete accessibility certification.
+
+## Run locally
+Install Node.js (22+), npm and Python 3.
+```sh
+npm ci
+npm run build
+npm run serve
+```
+Open http://localhost:8080. Windows alternative: `py -m http.server 8080 --directory dist`.
+Do **not** open index.html via file://: ES modules and AJAX require HTTP(S).
+
+## Run tests
+```sh
+npx playwright install chromium firefox webkit
+npm test
+```
+To run the two verified browser engines only: `npm test -- --project=chromium --project=firefox`.
+To test actual Microsoft Edge when installed, set environment variable `EDGE_TEST=1` and run `npm test -- --project=edge`. WebKit is a compatibility proxy, not actual Safari. Safari on macOS remains a manual verification target.
+
+Screenshots and Lighthouse runner scripts are under `scripts/`. With the server running, set `TEST_URL` if needed and use `node scripts/capture.cjs` or `node scripts/audit.mjs`; set `CHROMIUM_PATH` for a custom Chromium binary.
+
+## Deploy
+Static publish directory: `dist/`. The React bundle is checked in; rebuild with `npm run build` after changing JSX.
+- GitHub Pages: on the new repository open Settings → Pages, select **GitHub Actions** as source, then run the provided Deploy workflow on main. The Pages link becomes available after successful deployment.
+- Netlify: import the repository, use an empty build command and publish directory dist. The included netlify.toml declares this.
+- Existing public deployment: [Form & Field](https://form-field-storefront.recentbeaver16.chatgpt.site/).
+
+## Evidence and design notes
+- [Responsive measurements](docs/responsive-results.json)
+- [Browser testing and limitations](TESTING.md)
+- [Debugging observations with before/after captures](docs/DEVTOOLS.md)
+- [Original design specification](docs/DESIGN_SPEC.md) (not a Figma Community recreation)
+- [AI contribution disclosure](docs/AI_ASSISTANCE.md)
+- [Layered PSD and design comparison](docs/design/README.md)
+- [WordPress child theme](extras/form-field-child/README.md), [WooCommerce plugin](extras/wordpress-plugin/README.md), [Shopify](extras/shopify/README.md), [PHP/MySQL](extras/php-mysql/README.md), [BigCommerce](extras/bigcommerce/README.md), [Magento](extras/magento/README.md) — source only, platform runtime not tested.
+- [Static platform checks](docs/platform-source-checks.txt)
+- [Interview practice and personal verification](docs/HANDOFF.md)
+
+## Project structure
+```text
+dist/
+  index.html            semantic page
+  react/                built React storefront
+  design/               PSD implementation study
+  styles.css            custom responsive styles
+  app.js                ES module UI/cart behavior
+  catalog.js            AJAX data loader and output escaping
+  data/products.json    local mock API
+  assets/               optimized WebP photos
+  vendor/               locally bundled Bootstrap and jQuery
+tests/                  Playwright regression tests
+docs/                   screenshots, audits, debugging and disclosure
+scripts/                reproducible screenshot/audit utilities
+src/                    React JSX source
+extras/                 optional platform and PHP/MySQL exercises
+.github/workflows/       CI and Pages deployment
+```
