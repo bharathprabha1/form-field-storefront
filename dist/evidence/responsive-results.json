@@ -1,0 +1,47 @@
+[
+  {
+    "width": 320,
+    "scrollWidth": 320,
+    "heroColumns": "280px",
+    "productWidth": 132,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "scrollWidth": 375,
+    "heroColumns": "335px",
+    "productWidth": 159.5,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768,
+    "heroColumns": "351.75px 351.75px",
+    "productWidth": 343.75,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 1024,
+    "scrollWidth": 1024,
+    "heroColumns": "469px 469px",
+    "productWidth": 216.5,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "heroColumns": "639.531px 639.531px",
+    "productWidth": 301.765625,
+    "images": true,
+    "errors": [],
+    "failed": []
+  }
+]

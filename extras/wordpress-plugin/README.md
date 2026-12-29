@@ -1,0 +1,2 @@
+# WooCommerce shortcode plugin
+Copy this folder to wp-content/plugins/form-field-collection in a development WordPress install. Activate WooCommerce and the plugin, create published products, then add [form_field_collection limit="4"] to a page. Check empty catalogue and responsive sizes. Source-only: not activated or runtime-tested. Existing child theme is a separate customization in ../form-field-child.

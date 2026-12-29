@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Form & Field — everyday essentials, thoughtfully selected. A responsive storefront demo.">
+<link rel="icon" href="data:,"><title>Form & Field — Everyday Essentials</title>
+<link rel="stylesheet" href="vendor/bootstrap.min.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#collection">Skip to products</a>
+<header class="site-header">
+ <div class="announcement">Complimentary delivery on orders of $100 or more <span aria-hidden="true">·</span> Storefront demo</div>
+ <div class="container-fluid shell nav-wrap">
+   <a href="#home" class="wordmark" aria-label="Form and Field home">form<span>&</span>field<span class="dot">.</span></a>
+   <nav aria-label="Primary navigation"><a href="#collection" class="nav-active">Shop</a><a href="#about">Our approach</a><a href="react/">React shop</a></nav>
+   <button class="bag-btn" id="open-bag" type="button" aria-haspopup="dialog"><span class="bag-icon" aria-hidden="true"></span> Bag <span id="bag-count" class="count">0</span></button>
+ </div>
+</header>
+<main id="home">
+ <section class="hero shell container-fluid">
+  <div class="hero-copy">
+    <p class="eyebrow">EVERYDAY COLLECTION</p>
+    <h1>Good things<br>for <em>every day.</em></h1>
+    <p class="hero-description">Thoughtfully curated essentials for life in motion. Simple forms, useful details, lasting appeal.</p>
+    <a class="primary-btn" href="#collection">Explore the collection</a>
+  </div>
+  <div class="hero-photo photo"><img src="assets/tote.webp" alt="Olive green canvas tote bag on a pale stone backdrop" width="620" height="620" fetchpriority="high" decoding="async"><span class="photo-label">The Field Tote · $38</span></div>
+ </section>
+ <section class="collection shell container-fluid" id="collection" aria-labelledby="collection-title">
+   <div class="section-top"><div><p class="eyebrow">THE GOOD EVERYDAY</p><h2 id="collection-title">Shop essentials</h2></div><div class="collection-meta"><button id="saved-filter" type="button" class="saved-filter" aria-pressed="false"><span aria-hidden="true">♡</span> Saved <span id="saved-count">0</span></button><p class="muted" id="result-count" role="status" aria-live="polite"></p></div></div>
+   <div class="controls">
+     <div class="filters" role="group" aria-label="Product category">
+       <button type="button" class="filter active" data-category="All" aria-pressed="true">All</button><button type="button" class="filter" data-category="Apparel" aria-pressed="false">Apparel</button><button type="button" class="filter" data-category="Accessories" aria-pressed="false">Accessories</button><button type="button" class="filter" data-category="Footwear" aria-pressed="false">Footwear</button>
+     </div>
+     <div class="tools">
+       <label class="search"><span class="search-icon" aria-hidden="true"></span><span class="visually-hidden">Search products</span><input id="search" type="search" placeholder="Search products" autocomplete="off"></label>
+       <label class="sort"><span class="visually-hidden">Sort products</span><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></label>
+     </div>
+   </div>
+   <p id="catalog-loading" role="status">Loading collection…</p><div id="catalog-error" class="empty" hidden><p role="alert">The collection could not be loaded. Please try again.</p><button id="retry-catalog" class="outline-btn" type="button">Retry</button></div>
+   <div id="products" class="row g-3 g-lg-4"></div>
+   <div id="empty" hidden class="empty"><h3>No products found</h3><p id="empty-message">Try another search or category.</p><button id="clear" type="button" class="outline-btn">Clear filters</button></div>
+ </section>
+ <section id="about" class="about shell container-fluid">
+   <div><p class="eyebrow">OUR APPROACH</p><h2>Less, but better.</h2></div>
+   <p>We believe the pieces you reach for most should be the most considered. Explore a small selection of versatile essentials, designed for a simpler everyday.</p>
+ </section>
+</main>
+<footer class="shell container-fluid"><a href="#home" class="wordmark">form<span>&</span>field<span class="dot">.</span></a><p>Original frontend portfolio project. No actual purchases or payments.</p><a href="design/">Design study</a><a href="#collection">Back to shop</a></footer>
+<dialog id="bag" aria-labelledby="bag-title">
+  <div class="dialog-top"><h2 id="bag-title">Your bag</h2><button id="close-bag" class="close-btn" type="button" aria-label="Close shopping bag">×</button></div>
+  <div id="bag-items"></div>
+  <div class="bag-bottom">
+  <div id="shipping-panel" class="shipping-panel" hidden><p id="shipping-message" role="status"></p><progress id="shipping-progress" max="100" value="0" aria-label="Progress toward free delivery"></progress></div>
+  <div class="total"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div class="charge"><span>Estimated delivery</span><span id="delivery">$0.00</span></div><div class="total grand-total"><span>Estimated total</span><strong id="grand-total">$0.00</strong></div><p class="muted">Demo only. No payment or shipping information is collected.</p><button class="primary-btn w-100" id="checkout" type="button">Review demo order</button><p id="checkout-message" role="status" hidden></p></div>
+</dialog>
+<dialog id="quick-view" aria-labelledby="quick-title">
+ <div class="dialog-top"><p class="eyebrow mb-0">PRODUCT DETAILS</p><button id="close-quick" class="close-btn" type="button" aria-label="Close product details">×</button></div>
+ <div class="quick-layout"><div class="photo"><img id="quick-image" alt="" width="620" height="620" decoding="async"></div><div class="quick-copy">
+  <p class="muted" id="quick-category"></p><h2 id="quick-title"></h2><p id="quick-price" class="price"></p><p id="quick-description"></p><p class="muted" id="quick-detail"></p>
+  <label class="quick-quantity" for="quick-quantity">Quantity <input id="quick-quantity" type="number" value="1" min="1" max="99" step="1" inputmode="numeric"></label>
+  <button id="quick-add" class="primary-btn w-100" type="button">Add to bag</button><button id="quick-save" class="outline-btn w-100" type="button" aria-pressed="false">Save item</button><p id="quick-message" role="status" hidden></p>
+ </div></div>
+</dialog>
+<div id="toast" class="toast-message" role="status" aria-live="polite"></div>
+<script src="vendor/jquery.min.js"></script><script type="module" src="app.js"></script>
+</body></html>

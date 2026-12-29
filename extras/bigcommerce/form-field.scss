@@ -1,0 +1,4 @@
+.ff-stencil-collection { max-width: 1400px; margin: auto; padding: 2rem 1rem; }
+.ff-stencil-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.ff-stencil-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+@media (min-width: 992px) { .ff-stencil-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

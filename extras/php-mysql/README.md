@@ -1,0 +1,2 @@
+# Local PHP/MySQL catalogue
+Source-only integration example; not deployed or executed in the current environment (PHP, MySQL and Docker are unavailable). Install Docker Desktop, copy .env.example to .env and change both values. Run `docker compose up --build`, then open http://localhost:8085. GET /products.php?q=tote&sort=low returns JSON. Check 400 for invalid sort, 405 for POST and literal SQL-like search strings. No production credentials or database included. `docker compose down` stops services; add -v only to intentionally delete local data.

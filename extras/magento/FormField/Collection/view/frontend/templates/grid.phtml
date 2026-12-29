@@ -1,0 +1,15 @@
+<?php /** @var \FormField\Collection\Block\Grid $block */ ?>
+<section class="ff-magento-collection" aria-label="<?= $block->escapeHtmlAttr(__('Shop essentials')) ?>">
+    <h2><?= $block->escapeHtml(__('Shop essentials')) ?></h2>
+    <div class="ff-magento-grid">
+        <?php foreach ($block->getFeaturedProducts() as $product): ?>
+            <article>
+                <a href="<?= $block->escapeUrl($product->getProductUrl()) ?>">
+                    <?= $block->getImage($product, 'category_page_grid')->toHtml() ?>
+                    <h3><?= $block->escapeHtml($product->getName()) ?></h3>
+                </a>
+                <?= $block->getProductPrice($product) ?>
+            </article>
+        <?php endforeach; ?>
+    </div>
+</section>

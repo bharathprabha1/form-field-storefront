@@ -1,0 +1,29 @@
+name: Storefront QA
+on: [push, pull_request]
+jobs:
+  cross-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/check-platform-sources.cjs
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm test -- --workers=2
+  edge:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install msedge
+      - run: npm test -- --project=edge --workers=2
+        env:
+          EDGE_TEST: '1'

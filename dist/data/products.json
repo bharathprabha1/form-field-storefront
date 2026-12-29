@@ -1,0 +1,42 @@
+[
+  {
+    "id": "tee",
+    "name": "The Everyday Tee",
+    "category": "Apparel",
+    "detail": "Natural / Cotton",
+    "price": 28,
+    "tag": "Bestseller",
+    "alt": "Folded cream cotton T-shirt",
+    "description": "A soft, heavyweight cotton crewneck in a versatile natural shade. An easy everyday layer with a relaxed silhouette."
+  },
+  {
+    "id": "tote",
+    "name": "The Field Tote",
+    "category": "Accessories",
+    "detail": "Olive / Canvas",
+    "price": 38,
+    "tag": "",
+    "alt": "Olive green canvas tote",
+    "description": "A roomy canvas carryall in olive green, with comfortable handles for daily essentials, books and errands."
+  },
+  {
+    "id": "cap",
+    "name": "The Weekend Cap",
+    "category": "Accessories",
+    "detail": "Black / Cotton twill",
+    "price": 24,
+    "tag": "",
+    "alt": "Black minimalist cap",
+    "description": "A clean, understated cotton-twill cap for off-duty days. An adjustable back and curved brim keep it practical."
+  },
+  {
+    "id": "sneaker",
+    "name": "The Day Sneaker",
+    "category": "Footwear",
+    "detail": "Sand / Suede",
+    "price": 79,
+    "tag": "New",
+    "alt": "Tan suede low-top sneakers",
+    "description": "A casual low-top sneaker in warm sand suede with a simple silhouette, made to pair with everyday outfits."
+  }
+]

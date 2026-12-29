@@ -1,0 +1,24 @@
+{
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {"slug":"form-field-green","name":"Field Green","color":"#334b3b"},
+        {"slug":"form-field-cream","name":"Cream","color":"#f7f6f1"},
+        {"slug":"form-field-ink","name":"Ink","color":"#202b26"}
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background":"var:preset|color|form-field-cream",
+      "text":"var:preset|color|form-field-ink"
+    },
+    "elements": {
+      "button": {
+        "color":{"background":"var:preset|color|form-field-green","text":"#ffffff"},
+        "border":{"radius":"3px"}
+      }
+    }
+  }
+}

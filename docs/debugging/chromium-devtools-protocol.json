@@ -1,0 +1,41 @@
+[
+  {
+    "type": "network",
+    "url": "http://127.0.0.1:8081/data/products.json",
+    "status": 503,
+    "mimeType": "text/plain"
+  },
+  {
+    "type": "console",
+    "level": "error",
+    "args": [
+      "Catalog request failed:",
+      "Object"
+    ]
+  },
+  {
+    "type": "network",
+    "url": "http://127.0.0.1:8081/data/products.json",
+    "status": 200,
+    "mimeType": "application/json"
+  },
+  {
+    "type": "elements",
+    "selector": ".tools",
+    "viewport": 320,
+    "computedStyle": [
+      {
+        "name": "display",
+        "value": "grid"
+      },
+      {
+        "name": "grid-template-columns",
+        "value": "280px"
+      },
+      {
+        "name": "width",
+        "value": "280px"
+      }
+    ]
+  }
+]

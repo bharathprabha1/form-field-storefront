@@ -1,0 +1,18 @@
+<section class="ff-stencil-collection" aria-label="Shop essentials">
+  <h2>Shop essentials</h2>
+  <div class="ff-stencil-grid">
+    {{#each products}}
+      <article>
+        <a href="{{url}}">
+          {{#if image}}
+            <img src="{{getImage image 'productgallery_size'}}" alt="{{image.alt}}" loading="lazy" width="360" height="360">
+          {{/if}}
+          <h3>{{name}}</h3>
+        </a>
+        {{> components/products/price price=price}}
+      </article>
+    {{else}}
+      <p>No products found.</p>
+    {{/each}}
+  </div>
+</section>

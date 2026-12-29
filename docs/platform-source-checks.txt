@@ -1,0 +1,8 @@
+PHP syntax parsed: extras/form-field-child/functions.php
+PHP syntax parsed: extras/magento/FormField/Collection/Block/Grid.php
+PHP syntax parsed: extras/magento/FormField/Collection/registration.php
+PHP syntax parsed: extras/magento/FormField/Collection/view/frontend/templates/grid.phtml
+PHP syntax parsed: extras/php-mysql/public/products.php
+PHP syntax parsed: extras/wordpress-plugin/form-field-collection.php
+Shopify schema JSON parsed
+Static checks only; not a PHP runtime lint or platform integration test.

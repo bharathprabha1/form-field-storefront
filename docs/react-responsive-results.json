@@ -1,0 +1,37 @@
+[
+  {
+    "width": 320,
+    "scrollWidth": 320,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "scrollWidth": 375,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 1024,
+    "scrollWidth": 1024,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "images": true,
+    "errors": [],
+    "failed": []
+  }
+]

@@ -1,0 +1,1 @@
+.ff-portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.ff-portfolio-grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}@media(min-width:992px){.ff-portfolio-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

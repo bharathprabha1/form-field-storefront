@@ -1,0 +1,27 @@
+{
+  "name": "form-field-storefront",
+  "version": "4.0.0",
+  "description": "Responsive dual-implementation storefront: Bootstrap, jQuery and React",
+  "scripts": {
+    "test": "playwright test",
+    "serve": "python -m http.server 8080 --directory dist",
+    "build": "esbuild src/react-shop.jsx --bundle --minify --legal-comments=linked --outfile=dist/react/shop.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "bootstrap": "5.3.8",
+    "esbuild": "0.25.12",
+    "jquery": "3.7.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@sparticuz/chromium": "158.0.1",
+    "lighthouse": "13.9.1",
+    "php-parser": "3.2.5"
+  },
+  "private": true
+}

@@ -1,0 +1,1 @@
+.ff-magento-collection{max-width:1400px;margin:auto;padding:32px 20px}.ff-magento-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.ff-magento-grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}@media(min-width:992px){.ff-magento-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

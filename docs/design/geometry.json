@@ -1,0 +1,50 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "elements": {
+    ".study": {
+      "x": 40,
+      "y": 80,
+      "width": 1360,
+      "height": 520
+    },
+    ".copy": {
+      "x": 40,
+      "y": 80,
+      "width": 680,
+      "height": 520
+    },
+    ".kicker": {
+      "x": 104,
+      "y": 164,
+      "width": 552,
+      "height": 18
+    },
+    "h1": {
+      "x": 104,
+      "y": 206,
+      "width": 552,
+      "height": 152
+    },
+    ".description": {
+      "x": 104,
+      "y": 382,
+      "width": 350,
+      "height": 54
+    },
+    ".action": {
+      "x": 104,
+      "y": 464,
+      "height": 48,
+      "width": 188
+    },
+    ".study>img": {
+      "x": 720,
+      "y": 80,
+      "width": 680,
+      "height": 520
+    }
+  }
+}

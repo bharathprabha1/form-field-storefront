@@ -1,0 +1,142 @@
+{
+  ".study": {
+    "target": {
+      "x": 40,
+      "y": 80,
+      "width": 1360,
+      "height": 520
+    },
+    "actual": {
+      "x": 40,
+      "y": 80,
+      "width": 1360,
+      "height": 520
+    },
+    "delta": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    }
+  },
+  ".copy": {
+    "target": {
+      "x": 40,
+      "y": 80,
+      "width": 680,
+      "height": 520
+    },
+    "actual": {
+      "x": 40,
+      "y": 80,
+      "width": 680,
+      "height": 520
+    },
+    "delta": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    }
+  },
+  ".kicker": {
+    "target": {
+      "x": 104,
+      "y": 164,
+      "width": 552,
+      "height": 18
+    },
+    "actual": {
+      "x": 104,
+      "y": 164,
+      "width": 552,
+      "height": 18
+    },
+    "delta": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    }
+  },
+  "h1": {
+    "target": {
+      "x": 104,
+      "y": 206,
+      "width": 552,
+      "height": 152
+    },
+    "actual": {
+      "x": 104,
+      "y": 206,
+      "width": 552,
+      "height": 152
+    },
+    "delta": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    }
+  },
+  ".description": {
+    "target": {
+      "x": 104,
+      "y": 382,
+      "width": 350,
+      "height": 54
+    },
+    "actual": {
+      "x": 104,
+      "y": 382,
+      "width": 350,
+      "height": 54
+    },
+    "delta": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    }
+  },
+  ".action": {
+    "target": {
+      "x": 104,
+      "y": 464,
+      "height": 48,
+      "width": 188
+    },
+    "actual": {
+      "x": 104,
+      "y": 464,
+      "width": 188,
+      "height": 48
+    },
+    "delta": {
+      "x": 0,
+      "y": 0,
+      "height": 0,
+      "width": 0
+    }
+  },
+  ".study>img": {
+    "target": {
+      "x": 720,
+      "y": 80,
+      "width": 680,
+      "height": 520
+    },
+    "actual": {
+      "x": 720,
+      "y": 80,
+      "width": 680,
+      "height": 520
+    },
+    "delta": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    }
+  }
+}
