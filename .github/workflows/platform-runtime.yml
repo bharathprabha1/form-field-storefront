@@ -1,0 +1,84 @@
+name: Local commerce integration smoke tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/platform-runtime.yml'
+      - 'scripts/platform-tests/**'
+      - 'extras/**'
+  pull_request:
+    paths:
+      - '.github/workflows/platform-runtime.yml'
+      - 'scripts/platform-tests/**'
+      - 'extras/**'
+permissions:
+  contents: read
+jobs:
+  php-mysql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      DB_PASSWORD: catalog-ci-local-only
+      DB_ROOT_PASSWORD: root-ci-local-only
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build isolated catalogue
+        working-directory: extras/php-mysql
+        run: docker compose up -d --build
+      - name: Verify HTTP endpoints against real MySQL
+        run: python scripts/platform-tests/php-mysql-smoke.py
+      - name: Print logs on failure
+        if: failure()
+        working-directory: extras/php-mysql
+        run: docker compose logs --no-color
+      - name: Tear down disposable environment
+        if: always()
+        working-directory: extras/php-mysql
+        run: docker compose down -v
+  wordpress-woocommerce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: wordpress
+          MYSQL_USER: wp
+          MYSQL_PASSWORD: wp-ci-local-only
+          MYSQL_ROOT_PASSWORD: root-ci-local-only
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, pdo_mysql, mbstring, curl, intl, gd, zip
+          tools: wp-cli
+          coverage: none
+      - name: Start disposable WordPress and activate original source
+        env:
+          DB_PORT: ${{ job.services.mysql.ports[3306] }}
+        run: |
+          set -euo pipefail
+          wp_path="$RUNNER_TEMP/ff-wordpress"
+          mkdir -p "$wp_path"
+          wp --path="$wp_path" core download --quiet
+          wp --path="$wp_path" config create --dbname=wordpress --dbuser=wp --dbpass=wp-ci-local-only --dbhost="127.0.0.1:$DB_PORT"
+          wp --path="$wp_path" core install --url=http://localhost --title="Form and Field CI" --admin_user=ci --admin_password="$(openssl rand -hex 24)" --admin_email=ci@example.test --skip-email
+          if ! wp --path="$wp_path" theme is-installed twentytwentyfive; then
+            wp --path="$wp_path" theme install twentytwentyfive
+          fi
+          cp -R extras/form-field-child "$wp_path/wp-content/themes/form-field-child"
+          cp -R extras/wordpress-plugin "$wp_path/wp-content/plugins/form-field-collection"
+          wp --path="$wp_path" theme activate form-field-child
+          wp --path="$wp_path" plugin activate form-field-collection
+          wp --path="$wp_path" eval 'if (strpos(do_shortcode("[form_field_collection]"), "Activate WooCommerce") === false) { throw new RuntimeException("Missing fallback"); } echo "PASS: WooCommerce-not-active fallback\n";'
+          wp --path="$wp_path" plugin install woocommerce --activate
+          wp --path="$wp_path" eval-file "$GITHUB_WORKSPACE/scripts/platform-tests/wordpress-smoke.php"

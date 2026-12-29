@@ -72,6 +72,9 @@ To test actual Microsoft Edge when installed, set environment variable `EDGE_TES
 
 Screenshots and Lighthouse runner scripts are under `scripts/`. With the server running, set `TEST_URL` if needed and use `node scripts/capture.cjs` or `node scripts/audit.mjs`; set `CHROMIUM_PATH` for a custom Chromium binary.
 
+## Additional platform runtime checks
+The [Local commerce integration smoke tests](https://github.com/bharathprabha1/form-field-storefront/actions/workflows/platform-runtime.yml) workflow exercises the PHP/MySQL endpoint in Docker and the WordPress child theme and WooCommerce shortcode in a temporary development installation. These results must be read from the actual workflow run; a configured workflow alone is not a pass.
+
 ## Deploy
 Static publish directory: `dist/`. The React bundle is checked in; rebuild with `npm run build` after changing JSX.
 - GitHub Pages: on the new repository open Settings → Pages, select **GitHub Actions** as source, then run the provided Deploy workflow on main. The Pages link becomes available after successful deployment.
