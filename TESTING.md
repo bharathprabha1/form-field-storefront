@@ -1,6 +1,6 @@
 # QA results — 29 Dec 2026
 
-## Final automated run
+## Local automated run (historical)
 Command: `CHROMIUM_PATH=/tmp/chromium npm test -- --project=chromium --project=firefox --workers=2` (Linux testing environment, Python localhost HTTP server).
 **46 passed, 0 failed (23.9s); 23 tests per browser.**
 
@@ -9,13 +9,18 @@ Command: `CHROMIUM_PATH=/tmp/chromium npm test -- --project=chromium --project=f
 | Chromium | Headless Chromium 158.0.8127.0 / Linux | 23/23 passed | Shared narrow layout corrections verified; no remaining browser-specific failures in suite |
 | Firefox | 162.0.1 / Linux | 23/23 passed | Shared narrow layout corrections verified; no remaining browser-specific failures in suite |
 | Chrome (interactive) | Cloud Chrome / Linux | v1 manual workflow passed; updated deployment smoke check separately | Actual Chrome and Chromium are related; don't count these as separate rendering engines |
-| Edge | Not installed | Not executed | Optional Playwright channel configured |
-| WebKit | Playwright WebKit downloaded | Not executed: missing host GTK4/Graphene dependencies | CI configured; cannot claim Safari |
-| Safari | macOS/iOS not available | Not executed | Manual device check required |
+| Microsoft Edge | Windows GitHub runner | 23/23 passed | Actual Edge channel |
+| WebKit | Linux GitHub runner | 23/23 passed | WebKit engine; not actual Safari |
+| Safari | macOS native WebDriver | Pending | Independent smoke workflow configured; iOS Safari still not tested |
 
 The suite covers filtering/search, two sort directions, cart arithmetic/persistence/removal and keyboard focus, five viewport widths, page errors and asset loads, simulated AJAX 503/retry, JSON/lazy image verification, narrow regression checks, escaping untrusted catalog text, wishlist persistence, quick-view quantity validation and focus restoration, delivery threshold arithmetic and mobile navigation.
 
 React catalogue and design tests cover filtering/sorting, state persistence, delivery calculations, focus, API recovery, escaped text, five viewport widths, and measured geometry.
+
+## Independent GitHub Actions confirmation
+[GitHub Actions browser QA](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52573537908) on commit `9e22c05`: Linux 69/69 (Chromium, Firefox, WebKit) and Windows Microsoft Edge 23/23, total **92/92 passed**. Both jobs completed successfully. This repeats the local Chromium/Firefox suite on CI and adds two browser environments, not 138 distinct tests. See [CI validation](docs/CI_VALIDATION.md).
+
+[Platform runtime smoke tests](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574108905) passed isolated PHP/MySQL HTTP checks and WordPress/WooCommerce activation, shortcode and theme checks.
 
 ## Responsive screenshots
 Full-page Chromium captures at 320, 375, 768, 1024 and 1440 CSS px.
@@ -30,7 +35,7 @@ Two observed layout issues were corrected, and the file:// console CORS issue wa
 React audit: 95 performance and 100 in accessibility, best practices and SEO after early image discovery optimization (previous audit: 88 performance). React LCP 2.5s; TBT 10ms; CLS 0.
 
 ## Limits
-- No Edge/Safari result claimed. WebKit setup failed due to missing system dependencies.
+- Actual Edge and Playwright WebKit are verified on GitHub CI. Native Safari and iOS require separate verification.
 - Original layered PSD reference and implementation compared; no Figma Community file, Photoshop, Illustrator or Fireworks used.
-- WordPress, Shopify, BigCommerce, Magento and PHP/MySQL examples are source only; PHP parser and Shopify schema checks passed, but no platform runtime or native PHP lint was available.
+- PHP/MySQL and WordPress/WooCommerce passed local development runtime tests on CI. Shopify, BigCommerce and Magento remain source-only; no live production stores were used.
 - Candidate's personal DevTools execution and code contributions are not yet verified.

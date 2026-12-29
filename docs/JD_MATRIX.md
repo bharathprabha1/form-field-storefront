@@ -7,12 +7,12 @@
 | React or similar | React 19 components, useState/useEffect/useMemo/useRef, controlled inputs, Fetch | Implemented and tested |
 | Pixel-accurate PSD conversion | Original six-layer PSD, geometry and raster comparison | Measured design study; not pixel-identical, not third-party PSD |
 | Chrome DevTools | CDP capture of Console, Network and DOM; manual exercises | Automated evidence; personal interactive experience unverified |
-| Cross-browser | Chromium + Firefox 23 tests each; WebKit/Edge launch blocked | Partial; CI and manual instructions included |
+| Cross-browser | Chromium, Firefox, WebKit, Microsoft Edge — 23 tests each on CI | 92/92 passed; native Safari independent check pending |
 | Optimized visuals | WebP, lazy loading, image dimensions, preload | Implemented and audited |
 | eCommerce | Catalogue, wishlist, cart, totals, quick-view, demo checkout | Implemented and tested; no payment |
-| Git | Version history in Site repository; CI and Pages workflows | Git used, public GitHub repository not yet confirmed |
-| PHP / MySQL | PDO parameterized search + SQL schema + local Docker Compose | Static PHP parsed; runtime not available |
-| WordPress / theme + plugin | Child theme and WooCommerce shortcode plugin | Source-only, PHP static syntax checked |
+| Git | Public GitHub repository; commit history, CI workflows | Published and verified; Pages configuration pending |
+| PHP / MySQL | PDO parameterized search + SQL schema + Docker Compose | Isolated HTTP and actual MySQL smoke tests passed |
+| WordPress / theme + plugin | Child theme and WooCommerce shortcode plugin | Isolated WordPress/WooCommerce activation and smoke tests passed |
 | Shopify | Configurable Liquid collection section | Source-only; schema JSON checked |
 | BigCommerce | Cornerstone-oriented Stencil partial | Source-only |
 | Magento | Catalog block module | Source-only; PHP static syntax checked |

@@ -4,4 +4,6 @@ A small, original WordPress theme customization: a palette, global colors, acces
 
 Prerequisite: a WordPress test installation with the Twenty Twenty-Five parent theme. Zip the `form-field-child` directory, upload it via Appearance → Themes → Add New → Upload Theme, activate on a test site, then verify the palette in the Site Editor and a sample button block. Do not activate an untested theme on production.
 
-This is source-only; it has not been activated or browser-tested on a WordPress instance. Review and validate before claiming it as a personal project.
+The theme passed isolated activation and style-registration checks. Visual browser testing against an installed WordPress theme is still pending. Review and validate before claiming it as a personal project.
+
+[CI runtime evidence](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574108905): the child theme activated with Twenty Twenty-Five and its stylesheet was enqueued in isolated WordPress. No production deployment.

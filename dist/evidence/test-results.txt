@@ -45,3 +45,9 @@
   ✓  44 [firefox] › tests/storefront.spec.cjs:110:1 › quick view validates quantity, adds items and restores focus (2.2s)
   ✓  46 [firefox] › tests/storefront.spec.cjs:142:1 › mobile navigation keeps both links and quick view inside viewport (837ms)
   46 passed (23.9s)
+
+--- GitHub Actions (29 Dec 2026) ---
+Run: https://github.com/bharathprabha1/form-field-storefront/actions/runs/52573537908
+Linux Chromium + Firefox + WebKit: 69 passed (35.1s).
+Windows actual Microsoft Edge: 23 passed (17.6s).
+All 92/92 passed; these CI results supersede the local-only browser count.

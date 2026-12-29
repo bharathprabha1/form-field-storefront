@@ -8,10 +8,12 @@ An original, AI-assisted eCommerce frontend suite: HTML5/CSS3, Bootstrap 5, ES m
 
 ![1440px desktop storefront](docs/screenshots/1440px.png)
 
+[![Storefront QA](https://github.com/bharathprabha1/form-field-storefront/actions/workflows/qa.yml/badge.svg)](https://github.com/bharathprabha1/form-field-storefront/actions/workflows/qa.yml)
+
 ## Features
 - Separate React catalogue with components, hooks, controlled filters, Fetch error/retry, persistent cart and recomputed shipping. The original jQuery implementation remains intact. Each implementation has its own cart storage.
 - Independent 1440 × 600 layered raster PSD and responsive semantic HTML implementation with measured geometry, reference image, actual capture and pixel difference.
-- Optional PHP/MySQL local catalogue, WordPress child theme and WooCommerce shortcode plugin, Shopify Liquid section, BigCommerce Stencil partial, Magento catalogue block. These are source exercises, not live platform stores.
+- Optional PHP/MySQL local catalogue, WordPress child theme and WooCommerce shortcode plugin, Shopify Liquid section, BigCommerce Stencil partial, Magento catalogue block. These are development exercises, not live platform stores. PHP/MySQL, the WordPress child theme and the WooCommerce shortcode passed isolated runtime tests.
 - Accessible product detail dialog with quantity validation, saved-item toggle and keyboard focus restoration.
 - Persistent wishlist and saved-only filter, plus responsive navigation available on narrow screens.
 - Delivery progress, estimated shipping fee and total with a $100 complimentary-delivery threshold.
@@ -45,7 +47,7 @@ Custom breakpoints: 359px (full-width search/sort), 575px (stacked hero and mobi
 | Largest Contentful Paint | 2.3 s |
 | Total Blocking Time | 0 ms |
 | Cumulative Layout Shift | 0 |
-| Browser regression tests | 46/46 across Chromium and Firefox |
+| Browser regression tests | 92/92 across Chromium, Firefox, WebKit and Microsoft Edge |
 | React Lighthouse performance | 95/100 |
 | React accessibility, best practices, SEO | 100/100 each |
 | React LCP | 2.5 s |
@@ -67,13 +69,13 @@ Do **not** open index.html via file://: ES modules and AJAX require HTTP(S).
 npx playwright install chromium firefox webkit
 npm test
 ```
-To run the two verified browser engines only: `npm test -- --project=chromium --project=firefox`.
-To test actual Microsoft Edge when installed, set environment variable `EDGE_TEST=1` and run `npm test -- --project=edge`. WebKit is a compatibility proxy, not actual Safari. Safari on macOS remains a manual verification target.
+To run Chromium and Firefox only: `npm test -- --project=chromium --project=firefox`.
+To test actual Microsoft Edge when installed, set environment variable `EDGE_TEST=1` and run `npm test -- --project=edge`. WebKit is a compatibility proxy, not the actual Safari browser. A separate native macOS Safari smoke workflow is configured.
 
 Screenshots and Lighthouse runner scripts are under `scripts/`. With the server running, set `TEST_URL` if needed and use `node scripts/capture.cjs` or `node scripts/audit.mjs`; set `CHROMIUM_PATH` for a custom Chromium binary.
 
 ## Additional platform runtime checks
-The [Local commerce integration smoke tests](https://github.com/bharathprabha1/form-field-storefront/actions/workflows/platform-runtime.yml) workflow exercises the PHP/MySQL endpoint in Docker and the WordPress child theme and WooCommerce shortcode in a temporary development installation. These results must be read from the actual workflow run; a configured workflow alone is not a pass.
+The [Local commerce integration smoke tests](https://github.com/bharathprabha1/form-field-storefront/actions/workflows/platform-runtime.yml) workflow exercises the PHP/MySQL endpoint in Docker and the WordPress child theme and WooCommerce shortcode in a temporary development installation. The [recorded CI run](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574108905) passed both platform jobs. See [CI validation](docs/CI_VALIDATION.md) for evidence and limitations.
 
 ## Deploy
 Static publish directory: `dist/`. The React bundle is checked in; rebuild with `npm run build` after changing JSX.
@@ -88,7 +90,7 @@ Static publish directory: `dist/`. The React bundle is checked in; rebuild with 
 - [Original design specification](docs/DESIGN_SPEC.md) (not a Figma Community recreation)
 - [AI contribution disclosure](docs/AI_ASSISTANCE.md)
 - [Layered PSD and design comparison](docs/design/README.md)
-- [WordPress child theme](extras/form-field-child/README.md), [WooCommerce plugin](extras/wordpress-plugin/README.md), [Shopify](extras/shopify/README.md), [PHP/MySQL](extras/php-mysql/README.md), [BigCommerce](extras/bigcommerce/README.md), [Magento](extras/magento/README.md) — source only, platform runtime not tested.
+- [WordPress child theme](extras/form-field-child/README.md), [WooCommerce plugin](extras/wordpress-plugin/README.md), [Shopify](extras/shopify/README.md), [PHP/MySQL](extras/php-mysql/README.md), [BigCommerce](extras/bigcommerce/README.md), [Magento](extras/magento/README.md) — see [CI validation](docs/CI_VALIDATION.md) for tested runtimes and remaining source-only examples.
 - [Static platform checks](docs/platform-source-checks.txt)
 - [Interview practice and personal verification](docs/HANDOFF.md)
 
