@@ -60,6 +60,7 @@ Custom breakpoints: 359px (full-width search/sort), 575px (stacked hero and mobi
 Lighthouse 13.9.1, simulated mobile audit on a locally served version 4 copy; scores may vary by hardware, network and host. Reports are saved under [docs/audits](docs/audits). These are automated audit scores, not a complete accessibility certification.
 
 ## Version 6 validation
+[Design and interaction notes](docs/MODERN_DESIGN.md).
 The [current GitHub Actions workflow](https://github.com/bharathprabha1/form-field-storefront/actions/workflows/qa.yml) runs the expanded regression suite plus responsive captures and fresh mobile Lighthouse audits. The earlier figures are retained as baseline evidence, not represented as measurements of the redesign.
 
 ## Run locally
