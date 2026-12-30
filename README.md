@@ -6,7 +6,9 @@ An original, AI-assisted editorial eCommerce frontend suite: HTML5/CSS3, Bootstr
 
 > Portfolio demonstration only: no real checkout, customer data collection, or backend payment integration.
 
-<img src="dist/assets/campaign.webp" width="440" alt="Original Form & Field editorial campaign">
+![Version 6 desktop capture](dist/evidence/modern-desktop.webp)
+
+[Mobile viewport preview](dist/evidence/modern-mobile.webp) · [Full screenshot and Lighthouse artifact](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52795038792/artifacts/18259791752) (GitHub sign-in may be required for download).
 
 *Version 6 adds an original editorial layout and targeted motion. Earlier screenshots below are version 4 baseline evidence.*
 
@@ -61,7 +63,20 @@ Lighthouse 13.9.1, simulated mobile audit on a locally served version 4 copy; sc
 
 ## Version 6 validation
 [Design and interaction notes](docs/MODERN_DESIGN.md).
-The [current GitHub Actions workflow](https://github.com/bharathprabha1/form-field-storefront/actions/workflows/qa.yml) runs the expanded regression suite plus responsive captures and fresh mobile Lighthouse audits. The earlier figures are retained as baseline evidence, not represented as measurements of the redesign.
+[Version 6 verification run](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52795038792) captures both storefronts at all five widths and runs simulated mobile Lighthouse. Results for the optimized build (30 December 2026):
+
+| Metric | jQuery | React |
+|---|---:|---:|
+| Performance | 98 | 99 |
+| Accessibility | 100 | 100 |
+| Best practices | 100 | 100 |
+| SEO | 100 | 100 |
+| LCP | 2.2 s | 1.9 s |
+| CLS | 0 | 0 |
+
+**108/108 Playwright executions passed**: 81 Linux Chromium/Firefox/WebKit and 27 Windows Microsoft Edge (27 per browser project). [Verified workflow](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52795038792).
+
+[Original storefront summary](dist/evidence/summary-modern.json) · [React summary](dist/evidence/summary-modern-react.json) · [Ten viewport captures and checks](dist/evidence/responsive-modern.json). Results vary with hardware and network. The earlier figures are retained below as historical evidence.
 
 ## Run locally
 Install Node.js (22+), npm and Python 3.

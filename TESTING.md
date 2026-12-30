@@ -1,5 +1,5 @@
 # Version 6 regression and visual QA
-The revised storefront adds 4 tests per browser: functional category tiles, featured quick view and focus restoration, search keyboard shortcut with reduced motion, responsive campaign asset and evidence links. The QA workflow also captures both storefronts at five widths and reruns mobile Lighthouse on each implementation. Earlier results below are historical.
+The revised storefront adds 4 tests per browser: functional category tiles, featured quick view and focus restoration, search keyboard shortcut with reduced motion, responsive campaign asset and evidence links. The QA workflow also captures both storefronts at five widths and reruns mobile Lighthouse on each implementation. Optimized v6 [visual audit](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52795038792) reported 98/99 performance (jQuery/React), 100/100 across other categories, no overflow or errors at ten viewport captures. Earlier results below are historical.
 
 # QA results — 29 Dec 2026
 
@@ -45,3 +45,7 @@ React audit: 95 performance and 100 in accessibility, best practices and SEO aft
 - Original layered PSD reference and implementation compared; no Figma Community file, Photoshop, Illustrator or Fireworks used.
 - PHP/MySQL and WordPress/WooCommerce passed local development runtime tests on CI. Shopify, BigCommerce and Magento remain source-only; no live production stores were used.
 - Candidate's personal DevTools execution and code contributions are not yet verified.
+
+## Version 6 optimized redesign
+
+[Verified CI run 52795038792](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52795038792) passed **108/108 Playwright executions** (81 Linux Chromium/Firefox/WebKit and 27 Windows Microsoft Edge). Mobile Lighthouse: 98 jQuery / 99 React performance and 100 for accessibility, best practices and SEO in both. All ten viewport captures had loaded images, zero horizontal overflow, no failed responses and no page errors. See [modern design notes](docs/MODERN_DESIGN.md) for the drawer correction, CSS optimization, and verification scope. Earlier native Safari results are historical.

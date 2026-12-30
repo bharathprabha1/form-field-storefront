@@ -1,0 +1,82 @@
+[
+  {
+    "implementation": "storefront",
+    "width": 320,
+    "scrollWidth": 320,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "implementation": "storefront",
+    "width": 375,
+    "scrollWidth": 375,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "implementation": "storefront",
+    "width": 768,
+    "scrollWidth": 768,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "implementation": "storefront",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "implementation": "storefront",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "implementation": "react",
+    "width": 320,
+    "scrollWidth": 320,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "implementation": "react",
+    "width": 375,
+    "scrollWidth": 375,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "implementation": "react",
+    "width": 768,
+    "scrollWidth": 768,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "implementation": "react",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "images": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "implementation": "react",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "images": true,
+    "errors": [],
+    "failed": []
+  }
+]
