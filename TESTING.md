@@ -23,7 +23,7 @@ React catalogue and design tests cover filtering/sorting, state persistence, del
 [Platform runtime smoke tests](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574108905) passed isolated PHP/MySQL HTTP checks and WordPress/WooCommerce activation, shortcode and theme checks.
 
 ## 30 December follow-up
-The owner enabled Pages; deployment succeeded. A later Edge run had one setup timeout before the fault-injection step, while the Linux job passed. The QA setup was adjusted to isolate the 503 scenario and allow realistic load time; Edge is run serially with failure trace collection. The previous 92/92 result remains historical. See [CI validation](docs/CI_VALIDATION.md) for details and the latest CI status.
+The owner enabled Pages; deployment succeeded. A later Edge run had one setup timeout before the fault-injection step, while the Linux job passed. The QA setup was adjusted to isolate the 503 scenario and allow realistic load time; Edge is run serially with failure trace collection. The corrected [CI run 52737745877](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52737745877) passed **92/92** again (Linux 69; Windows Edge 23). The [native Safari rerun](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52737745833) also passed 5/5. See [CI validation](docs/CI_VALIDATION.md) for details, including the interrupted local verification attempt.
 
 ## Responsive screenshots
 Full-page Chromium captures at 320, 375, 768, 1024 and 1440 CSS px.

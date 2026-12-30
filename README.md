@@ -37,7 +37,7 @@ Actual screenshots at five widths (CSS pixels); click a link to view the full-re
 
 Custom breakpoints: 359px (full-width search/sort), 575px (stacked hero and mobile card layout), 991px (stacked catalog controls). Bootstrap uses `col-6 col-lg-3` for the two- to four-card transition at 992px. All five widths had zero horizontal overflow. [Product detail dialog](docs/screenshots/quick-view.png) and [shopping bag](docs/screenshots/shopping-bag.png) screenshots highlight the final interactions.
 
-## Measured quality (29 Dec 2026)
+## Measured quality (29–30 Dec 2026)
 | Metric | Result |
 |---|---:|
 | Lighthouse mobile performance | 97/100 |
@@ -47,7 +47,7 @@ Custom breakpoints: 359px (full-width search/sort), 575px (stacked hero and mobi
 | Largest Contentful Paint | 2.3 s |
 | Total Blocking Time | 0 ms |
 | Cumulative Layout Shift | 0 |
-| Browser regression tests | 92/92 across Chromium, Firefox, WebKit and Microsoft Edge |
+| Browser regression tests | [92/92 across Chromium, Firefox, WebKit and Microsoft Edge](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52737745877) |
 | Native macOS Safari smoke | 5/5 checks passed (Safari 27.2) |
 | React Lighthouse performance | 95/100 |
 | React accessibility, best practices, SEO | 100/100 each |
@@ -71,7 +71,7 @@ npx playwright install chromium firefox webkit
 npm test
 ```
 To run Chromium and Firefox only: `npm test -- --project=chromium --project=firefox`.
-To test actual Microsoft Edge when installed, set environment variable `EDGE_TEST=1` and run `npm test -- --project=edge`. WebKit is a compatibility proxy, not the actual Safari browser. The separate [native macOS Safari smoke run](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574687520) passed five checks in Safari 27.2. It is not the full 23-case Playwright suite.
+To test actual Microsoft Edge when installed, set environment variable `EDGE_TEST=1` and run `npm test -- --project=edge`. WebKit is a compatibility proxy, not the actual Safari browser. The separate [native macOS Safari smoke run](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574687520) passed five checks in Safari 27.2; the [30 Dec rerun](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52737745833) also passed. It is not the full 23-case Playwright suite.
 
 Screenshots and Lighthouse runner scripts are under `scripts/`. With the server running, set `TEST_URL` if needed and use `node scripts/capture.cjs` or `node scripts/audit.mjs`; set `CHROMIUM_PATH` for a custom Chromium binary.
 
@@ -80,7 +80,7 @@ The [Local commerce integration smoke tests](https://github.com/bharathprabha1/f
 
 ## Deploy
 Static publish directory: `dist/`. The React bundle is checked in; rebuild with `npm run build` after changing JSX.
-- GitHub Pages: [live storefront](https://bharathprabha1.github.io/form-field-storefront/) — deployed successfully on [run 52691602896](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52691602896). The workflow publishes only dist, not a Jekyll build.
+- GitHub Pages: [live storefront](https://bharathprabha1.github.io/form-field-storefront/) — deployed successfully on [run 52737745826](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52737745826). The workflow publishes only dist, not a Jekyll build.
 - Netlify: import the repository, use an empty build command and publish directory dist. The included netlify.toml declares this.
 - Existing public deployment: [Form & Field](https://form-field-storefront.recentbeaver16.chatgpt.site/).
 

@@ -54,3 +54,8 @@ All 92/92 passed; these CI results supersede the local-only browser count.
 
 Native macOS Safari 27.2: 5/5 smoke checks passed (separate shorter suite).
 Run: https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574687520
+
+30 DEC 2026 FOLLOW-UP (independent CI, commit a7d1de7)
+Run 52737745877: Linux Chromium/Firefox/WebKit 69 passed (49.3s); Windows Microsoft Edge 23 passed (18.6s), total 92/92. Run 52737745833: native Safari 27.2 macOS, 5/5 smoke checks. Previous Edge initial-load timeout: see docs/CI_VALIDATION.md.
+https://github.com/bharathprabha1/form-field-storefront/actions/runs/52737745877
+https://github.com/bharathprabha1/form-field-storefront/actions/runs/52737745833
