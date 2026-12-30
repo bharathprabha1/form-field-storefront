@@ -14,3 +14,6 @@ An original AI-assisted design, independent of any existing retailer. The design
 Test names and assets are recorded in tests/modern.spec.cjs and scripts/capture-modern.cjs. Review the GitHub Actions workflow for fresh regression counts, responsive screenshots and audit artifacts. Earlier Lighthouse and screenshot files are versioned historical baselines; they are not fresh measurements of the modern layout.
 
 All campaign artwork was generated for this fictional demo, then converted to WebP for file size. No payment or customer data is collected.
+
+## QA correction
+The first redesigned branch run exposed a genuine transient overflow during bag opening: the drawer translated 14 px beyond the right viewport edge, violating responsive geometry in 14 Linux browser cases. The animation was changed to opacity-only, preserving the exact drawer box throughout. Existing geometry assertions were retained; see the follow-up workflow.

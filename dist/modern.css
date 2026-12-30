@@ -97,7 +97,7 @@
 .react-modern .react-intro .photo img{object-position:center}
 .react-modern .section-top{align-items:center}
 .react-modern .react-shop-link{font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
-@keyframes dialog-enter{from{transform:translateX(14px);opacity:.4}to{transform:translateX(0);opacity:1}}
+@keyframes dialog-enter{from{opacity:.4}to{opacity:1}}
 @keyframes modal-enter{from{opacity:.35;scale:.98}to{opacity:1;scale:1}}
 @keyframes backdrop-in{from{opacity:0}to{opacity:1}}
 @keyframes skeleton-pulse{to{opacity:.58}}
