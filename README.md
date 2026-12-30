@@ -1,16 +1,20 @@
-# Form & Field — Frontend Portfolio Suite (v4)
+# Form & Field — Editorial Frontend Portfolio Suite (v6)
 
-An original, AI-assisted eCommerce frontend suite: HTML5/CSS3, Bootstrap 5, ES modules, jQuery AJAX, React 19, a design-to-code study, and optional commerce-platform source exercises.
+An original, AI-assisted editorial eCommerce frontend suite: HTML5/CSS3, Bootstrap 5, ES modules, jQuery AJAX, React 19, a design-to-code study, and optional commerce-platform source exercises.
 
 **[Live demo — GitHub Pages](https://bharathprabha1.github.io/form-field-storefront/)** · [Alternate live demo](https://form-field-storefront.recentbeaver16.chatgpt.site/) · [React storefront](https://form-field-storefront.recentbeaver16.chatgpt.site/react/) · [Design study](https://form-field-storefront.recentbeaver16.chatgpt.site/design/) · [Public engineering evidence](https://form-field-storefront.recentbeaver16.chatgpt.site/evidence/) · [Job skills matrix](docs/JD_MATRIX.md) · [QA evidence](TESTING.md) · [Lighthouse report](docs/audits/lighthouse-mobile.html) · [Debugging notes](docs/DEVTOOLS.md)
 
 > Portfolio demonstration only: no real checkout, customer data collection, or backend payment integration.
 
-![1440px desktop storefront](docs/screenshots/1440px.png)
+<img src="dist/assets/campaign.webp" width="440" alt="Original Form & Field editorial campaign">
+
+*Version 6 adds an original editorial layout and targeted motion. Earlier screenshots below are version 4 baseline evidence.*
 
 [![Storefront QA](https://github.com/bharathprabha1/form-field-storefront/actions/workflows/qa.yml/badge.svg)](https://github.com/bharathprabha1/form-field-storefront/actions/workflows/qa.yml)
 
 ## Features
+- Modern editorial campaign with responsive WebP imagery, category navigation, animated product imagery and dialogs, progressively enhanced scroll reveals, and reduced-motion support.
+- Featured-product quick view, accessible category focus, sticky desktop navigation and a keyboard search shortcut.
 - Separate React catalogue with components, hooks, controlled filters, Fetch error/retry, persistent cart and recomputed shipping. The original jQuery implementation remains intact. Each implementation has its own cart storage.
 - Independent 1440 × 600 layered raster PSD and responsive semantic HTML implementation with measured geometry, reference image, actual capture and pixel difference.
 - Optional PHP/MySQL local catalogue, WordPress child theme and WooCommerce shortcode plugin, Shopify Liquid section, BigCommerce Stencil partial, Magento catalogue block. These are development exercises, not live platform stores. PHP/MySQL, the WordPress child theme and the WooCommerce shortcode passed isolated runtime tests.
@@ -26,7 +30,7 @@ An original, AI-assisted eCommerce frontend suite: HTML5/CSS3, Bootstrap 5, ES m
 - Playwright regression tests; GitHub Actions QA and GitHub Pages deployment configurations.
 
 ## Responsive design
-Actual screenshots at five widths (CSS pixels); click a link to view the full-resolution capture.
+Version 4 baseline screenshots at five widths (CSS pixels); click a link to view the full-resolution capture.
 
 | 320px | 375px | 768px | 1024px | 1440px |
 |---|---|---|---|---|
@@ -37,7 +41,7 @@ Actual screenshots at five widths (CSS pixels); click a link to view the full-re
 
 Custom breakpoints: 359px (full-width search/sort), 575px (stacked hero and mobile card layout), 991px (stacked catalog controls). Bootstrap uses `col-6 col-lg-3` for the two- to four-card transition at 992px. All five widths had zero horizontal overflow. [Product detail dialog](docs/screenshots/quick-view.png) and [shopping bag](docs/screenshots/shopping-bag.png) screenshots highlight the final interactions.
 
-## Measured quality (29–30 Dec 2026)
+## Version 4–5 measured quality (29–30 Dec 2026, historical)
 | Metric | Result |
 |---|---:|
 | Lighthouse mobile performance | 97/100 |
@@ -53,7 +57,10 @@ Custom breakpoints: 359px (full-width search/sort), 575px (stacked hero and mobi
 | React accessibility, best practices, SEO | 100/100 each |
 | React LCP | 2.5 s |
 
-Lighthouse 13.9.1, simulated mobile audit on a locally served copy of the same static files; scores may vary by hardware, network and host. Reports are saved under [docs/audits](docs/audits). These are automated audit scores, not a complete accessibility certification.
+Lighthouse 13.9.1, simulated mobile audit on a locally served version 4 copy; scores may vary by hardware, network and host. Reports are saved under [docs/audits](docs/audits). These are automated audit scores, not a complete accessibility certification.
+
+## Version 6 validation
+The [current GitHub Actions workflow](https://github.com/bharathprabha1/form-field-storefront/actions/workflows/qa.yml) runs the expanded regression suite plus responsive captures and fresh mobile Lighthouse audits. The earlier figures are retained as baseline evidence, not represented as measurements of the redesign.
 
 ## Run locally
 Install Node.js (22+), npm and Python 3.

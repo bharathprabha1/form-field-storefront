@@ -100,15 +100,25 @@ $(function(){
  (control||document.getElementById('saved-filter')).focus();
  });
  const quick=document.getElementById('quick-view');
- $('#products').on('click','.detail-link',function(){
-  const p=findProduct($(this).data('id'));if(!p)return;
-  quickId=p.id;quickTrigger=this;
+ function openQuick(id,trigger){
+  const p=findProduct(id);if(!p){notify('The collection is still loading. Please try again.');return;}
+  quickId=p.id;quickTrigger=trigger;
   $('#quick-image').attr({src:`assets/${p.id}.webp`,alt:p.alt});
   $('#quick-category').text(p.category);$('#quick-title').text(p.name);
   $('#quick-price').text(money(p.price));$('#quick-detail').text(p.detail);
   $('#quick-description').text(p.description);$('#quick-quantity').val(1);
   $('#quick-message').prop('hidden',true).text('');updateQuickSaved();
   quick.showModal();$('#close-quick').focus();
+ }
+ $('#products').on('click','.detail-link',function(){openQuick($(this).data('id'),this);});
+ $('#featured-detail').on('click',function(){openQuick('tote',this);});
+ $('[data-collection-category],#view-all-essentials').on('click',function(e){
+  e.preventDefault();const selected=$(this).attr('data-collection-category')||'All';
+  setSavedFilter(false);$('#search').val('');$('.filter').filter(function(){return $(this).data('category')===selected;}).trigger('click');
+  document.getElementById('collection-title').focus({preventScroll:true});document.getElementById('collection').scrollIntoView({block:'start'});
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&!e.repeat&&!document.querySelector('dialog[open]')&&!e.target.closest?.('input,textarea,select,[contenteditable]')){e.preventDefault();document.getElementById('search').focus();}
  });
  $('#close-quick').on('click',()=>quick.close());
  quick.addEventListener('close',()=>{

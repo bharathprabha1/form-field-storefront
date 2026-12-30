@@ -18,3 +18,5 @@
 | Magento | Catalog block module | Source-only; PHP static syntax checked |
 | Photoshop, Illustrator, Fireworks | PSD file generated with ImageMagick | No experience demonstrated in Adobe tools |
 | Collaboration, deadlines, English, shift and workstation | Candidate evidence and interview | Cannot be established through code |
+
+Version 6 strengthens visual presentation and adds reduced-motion-safe effects, category navigation, keyboard search and responsive art. Historical QA results in the table are kept distinct from the current verification workflow.

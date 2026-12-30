@@ -1,3 +1,6 @@
+# Version 6 regression and visual QA
+The revised storefront adds 4 tests per browser: functional category tiles, featured quick view and focus restoration, search keyboard shortcut with reduced motion, responsive campaign asset and evidence links. The QA workflow also captures both storefronts at five widths and reruns mobile Lighthouse on each implementation. Earlier results below are historical.
+
 # QA results — 29 Dec 2026
 
 ## Local automated run (historical)

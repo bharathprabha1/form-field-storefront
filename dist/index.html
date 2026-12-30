@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Form & Field — everyday essentials, thoughtfully selected. A responsive storefront demo.">
 <link rel="icon" href="data:,"><title>Form & Field — Everyday Essentials</title>
-<link rel="stylesheet" href="vendor/bootstrap.min.css"><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="vendor/bootstrap.min.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="modern.css">
 </head>
-<body>
+<body class="storefront-modern">
 <a class="skip-link" href="#collection">Skip to products</a>
 <header class="site-header">
- <div class="announcement">Complimentary delivery on orders of $100 or more <span aria-hidden="true">·</span> Storefront demo</div>
+ <div class="announcement"><span>Complimentary delivery on orders of $100 or more</span><a href="evidence/">Project evidence</a></div>
  <div class="container-fluid shell nav-wrap">
    <a href="#home" class="wordmark" aria-label="Form and Field home">form<span>&</span>field<span class="dot">.</span></a>
    <nav aria-label="Primary navigation"><a href="#collection" class="nav-active">Shop</a><a href="#about">Our approach</a><a href="react/">React shop</a></nav>
@@ -19,34 +19,44 @@
 <main id="home">
  <section class="hero shell container-fluid">
   <div class="hero-copy">
-    <p class="eyebrow">EVERYDAY COLLECTION</p>
-    <h1>Good things<br>for <em>every day.</em></h1>
-    <p class="hero-description">Thoughtfully curated essentials for life in motion. Simple forms, useful details, lasting appeal.</p>
+    <p class="eyebrow">The everyday collection</p>
+    <h1>Everyday.<br><em>Elevated.</em></h1>
+    <p class="hero-description">Considered essentials for wherever the day takes you. Simple forms, thoughtful details, effortless style.</p>
     <a class="primary-btn" href="#collection">Explore the collection</a>
+    <div class="hero-subline"><span aria-hidden="true"></span> A small collection, thoughtfully selected.</div>
   </div>
-  <div class="hero-photo photo"><img src="assets/tote.webp" alt="Olive green canvas tote bag on a pale stone backdrop" width="620" height="620" fetchpriority="high" decoding="async"><span class="photo-label">The Field Tote · $38</span></div>
+  <div class="hero-photo photo"><img src="assets/campaign.webp" srcset="assets/campaign-mobile.webp 640w, assets/campaign.webp 960w" sizes="(max-width: 767px) 92vw, 46vw" alt="Model wearing an off-white tee and carrying an olive canvas tote in sunlit architecture" width="960" height="1200" fetchpriority="high" decoding="async" id="campaign-image"><div class="campaign-caption"><div><span>Featured essential</span><strong>The Field Tote · $38</strong></div><button type="button" id="featured-detail" aria-label="Explore featured tote">View details</button></div></div>
+ </section>
+ <section class="edit shell container-fluid" aria-labelledby="edit-title">
+  <div class="edit-header" data-reveal><h2 id="edit-title">Shop by category</h2><a href="#collection" class="text-link" id="view-all-essentials">View all essentials</a></div>
+  <div class="category-grid" data-reveal>
+   <button class="category-tile" type="button" data-collection-category="Apparel" aria-label="Browse apparel collection"><img src="assets/tee.webp" alt="" loading="lazy" decoding="async" width="620" height="620"><span class="category-label">Apparel <span aria-hidden="true">+</span></span></button>
+   <button class="category-tile" type="button" data-collection-category="Accessories" aria-label="Browse accessories collection"><img src="assets/tote.webp" alt="" loading="lazy" decoding="async" width="620" height="620"><span class="category-label">Accessories <span aria-hidden="true">+</span></span></button>
+   <button class="category-tile" type="button" data-collection-category="Footwear" aria-label="Browse footwear collection"><img src="assets/sneaker.webp" alt="" loading="lazy" decoding="async" width="620" height="620"><span class="category-label">Footwear <span aria-hidden="true">+</span></span></button>
+  </div>
  </section>
  <section class="collection shell container-fluid" id="collection" aria-labelledby="collection-title">
-   <div class="section-top"><div><p class="eyebrow">THE GOOD EVERYDAY</p><h2 id="collection-title">Shop essentials</h2></div><div class="collection-meta"><button id="saved-filter" type="button" class="saved-filter" aria-pressed="false"><span aria-hidden="true">♡</span> Saved <span id="saved-count">0</span></button><p class="muted" id="result-count" role="status" aria-live="polite"></p></div></div>
+   <div class="section-top" data-reveal><div><p class="eyebrow">The good everyday</p><h2 id="collection-title" tabindex="-1">Shop essentials</h2></div><div class="collection-meta"><button id="saved-filter" type="button" class="saved-filter" aria-pressed="false"><span aria-hidden="true">♡</span> Saved <span id="saved-count">0</span></button><p class="muted" id="result-count" role="status" aria-live="polite"></p></div></div>
    <div class="controls">
      <div class="filters" role="group" aria-label="Product category">
        <button type="button" class="filter active" data-category="All" aria-pressed="true">All</button><button type="button" class="filter" data-category="Apparel" aria-pressed="false">Apparel</button><button type="button" class="filter" data-category="Accessories" aria-pressed="false">Accessories</button><button type="button" class="filter" data-category="Footwear" aria-pressed="false">Footwear</button>
      </div>
      <div class="tools">
-       <label class="search"><span class="search-icon" aria-hidden="true"></span><span class="visually-hidden">Search products</span><input id="search" type="search" placeholder="Search products" autocomplete="off"></label>
+       <label class="search"><span class="search-icon" aria-hidden="true"></span><span class="visually-hidden">Search products</span><input id="search" type="search" placeholder="Search products" autocomplete="off" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label>
        <label class="sort"><span class="visually-hidden">Sort products</span><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></label>
      </div>
    </div>
-   <p id="catalog-loading" role="status">Loading collection…</p><div id="catalog-error" class="empty" hidden><p role="alert">The collection could not be loaded. Please try again.</p><button id="retry-catalog" class="outline-btn" type="button">Retry</button></div>
+   <div id="catalog-loading" role="status"><span class="loading-label">Loading collection…</span><div class="skeleton-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><div id="catalog-error" class="empty" hidden><p role="alert">The collection could not be loaded. Please try again.</p><button id="retry-catalog" class="outline-btn" type="button">Retry</button></div>
    <div id="products" class="row g-3 g-lg-4"></div>
    <div id="empty" hidden class="empty"><h3>No products found</h3><p id="empty-message">Try another search or category.</p><button id="clear" type="button" class="outline-btn">Clear filters</button></div>
  </section>
- <section id="about" class="about shell container-fluid">
-   <div><p class="eyebrow">OUR APPROACH</p><h2>Less, but better.</h2></div>
-   <p>We believe the pieces you reach for most should be the most considered. Explore a small selection of versatile essentials, designed for a simpler everyday.</p>
+ <section id="about" class="about shell container-fluid" aria-labelledby="about-title">
+   <div class="story-image photo" data-reveal><img src="assets/cap.webp" alt="A neutral everyday cap in a minimalist studio setting" width="620" height="620" loading="lazy" decoding="async"></div>
+   <div class="story-copy" data-reveal><p class="eyebrow">Our approach</p><h2 id="about-title">Less, but <em>better.</em></h2><p>We believe the pieces you reach for most should be the most considered. Explore a small selection of versatile essentials, designed for a simpler everyday.</p><a class="primary-btn" href="#collection">Find your essentials</a></div>
  </section>
+ <section class="project-note shell container-fluid" data-reveal aria-labelledby="project-title"><div><p class="eyebrow">Behind the build</p><h2 id="project-title">A storefront built to be explored.</h2><p>Inspect the responsive design study, browser tests and performance reports.</p></div><div class="project-links"><a class="primary-btn" href="evidence/">Engineering evidence</a><a class="outline-btn" href="react/">React storefront</a></div></section>
 </main>
-<footer class="shell container-fluid"><a href="#home" class="wordmark">form<span>&</span>field<span class="dot">.</span></a><p>Original frontend portfolio project. No actual purchases or payments.</p><a href="design/">Design study</a><a href="#collection">Back to shop</a></footer>
+<footer class="shell container-fluid"><div><a href="#home" class="wordmark">form<span>&amp;</span>field<span class="dot">.</span></a><p>Original AI-assisted frontend portfolio. No actual purchases or payments.</p></div><div class="footer-links"><a href="design/">Design study</a><a href="evidence/">Evidence</a><a href="#collection">Back to shop</a></div></footer>
 <dialog id="bag" aria-labelledby="bag-title">
   <div class="dialog-top"><h2 id="bag-title">Your bag</h2><button id="close-bag" class="close-btn" type="button" aria-label="Close shopping bag">×</button></div>
   <div id="bag-items"></div>
@@ -63,5 +73,5 @@
  </div></div>
 </dialog>
 <div id="toast" class="toast-message" role="status" aria-live="polite"></div>
-<script src="vendor/jquery.min.js"></script><script type="module" src="app.js"></script>
+<script src="vendor/jquery.min.js"></script><script type="module" src="app.js"></script><script type="module" src="motion.js"></script>
 </body></html>

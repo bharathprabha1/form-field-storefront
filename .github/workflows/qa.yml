@@ -32,3 +32,31 @@ jobs:
         with:
           name: edge-test-failure-traces
           path: test-results/
+  visual-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Capture responsive screenshots and run mobile Lighthouse
+        shell: bash
+        run: |
+          python -m http.server 8080 --directory dist > /tmp/form-field-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8080/ > /dev/null && break; sleep 1; done
+          export CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          node scripts/capture-modern.cjs
+          AUDIT_SUFFIX=-modern node scripts/audit.mjs
+          TEST_URL=http://127.0.0.1:8080/react/ AUDIT_SUFFIX=-modern-react node scripts/audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modern-visual-audit
+          path: |
+            docs/modern-captures/
+            docs/audits/*-modern*
