@@ -11,16 +11,19 @@ Command: `CHROMIUM_PATH=/tmp/chromium npm test -- --project=chromium --project=f
 | Chrome (interactive) | Cloud Chrome / Linux | v1 manual workflow passed; updated deployment smoke check separately | Actual Chrome and Chromium are related; don't count these as separate rendering engines |
 | Microsoft Edge | Windows GitHub runner | 23/23 passed | Actual Edge channel |
 | WebKit | Linux GitHub runner | 23/23 passed | WebKit engine; not actual Safari |
-| Safari | macOS native WebDriver | Pending | Independent smoke workflow configured; iOS Safari still not tested |
+| Safari | Safari 27.2 / macOS native WebDriver | 5/5 smoke checks passed | Actual Safari; separate suite, iOS Safari not tested |
 
 The suite covers filtering/search, two sort directions, cart arithmetic/persistence/removal and keyboard focus, five viewport widths, page errors and asset loads, simulated AJAX 503/retry, JSON/lazy image verification, narrow regression checks, escaping untrusted catalog text, wishlist persistence, quick-view quantity validation and focus restoration, delivery threshold arithmetic and mobile navigation.
 
 React catalogue and design tests cover filtering/sorting, state persistence, delivery calculations, focus, API recovery, escaped text, five viewport widths, and measured geometry.
 
 ## Independent GitHub Actions confirmation
-[GitHub Actions browser QA](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52573537908) on commit `9e22c05`: Linux 69/69 (Chromium, Firefox, WebKit) and Windows Microsoft Edge 23/23, total **92/92 passed**. Both jobs completed successfully. This repeats the local Chromium/Firefox suite on CI and adds two browser environments, not 138 distinct tests. See [CI validation](docs/CI_VALIDATION.md).
+[GitHub Actions browser QA](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52573537908) on commit `9e22c05`: Linux 69/69 (Chromium, Firefox, WebKit) and Windows Microsoft Edge 23/23, total **92/92 passed**. Both jobs completed successfully. [Native Safari run](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574687520) additionally passed five desktop smoke checks in Safari 27.2 using Safari WebDriver. This repeats the local Chromium/Firefox suite on CI and adds two browser environments, not 138 distinct tests. See [CI validation](docs/CI_VALIDATION.md).
 
 [Platform runtime smoke tests](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574108905) passed isolated PHP/MySQL HTTP checks and WordPress/WooCommerce activation, shortcode and theme checks.
+
+## 30 December follow-up
+The owner enabled Pages; deployment succeeded. A later Edge run had one setup timeout before the fault-injection step, while the Linux job passed. The QA setup was adjusted to isolate the 503 scenario and allow realistic load time; Edge is run serially with failure trace collection. The previous 92/92 result remains historical. See [CI validation](docs/CI_VALIDATION.md) for details and the latest CI status.
 
 ## Responsive screenshots
 Full-page Chromium captures at 320, 375, 768, 1024 and 1440 CSS px.
@@ -35,7 +38,7 @@ Two observed layout issues were corrected, and the file:// console CORS issue wa
 React audit: 95 performance and 100 in accessibility, best practices and SEO after early image discovery optimization (previous audit: 88 performance). React LCP 2.5s; TBT 10ms; CLS 0.
 
 ## Limits
-- Actual Edge and Playwright WebKit are verified on GitHub CI. Native Safari and iOS require separate verification.
+- Actual Edge and Playwright WebKit are verified on GitHub CI. Native macOS Safari passed the five-check smoke suite; a full 23-case native Safari suite and iOS Safari remain unverified.
 - Original layered PSD reference and implementation compared; no Figma Community file, Photoshop, Illustrator or Fireworks used.
 - PHP/MySQL and WordPress/WooCommerce passed local development runtime tests on CI. Shopify, BigCommerce and Magento remain source-only; no live production stores were used.
 - Candidate's personal DevTools execution and code contributions are not yet verified.

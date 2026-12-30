@@ -7,10 +7,10 @@
 | React or similar | React 19 components, useState/useEffect/useMemo/useRef, controlled inputs, Fetch | Implemented and tested |
 | Pixel-accurate PSD conversion | Original six-layer PSD, geometry and raster comparison | Measured design study; not pixel-identical, not third-party PSD |
 | Chrome DevTools | CDP capture of Console, Network and DOM; manual exercises | Automated evidence; personal interactive experience unverified |
-| Cross-browser | Chromium, Firefox, WebKit, Microsoft Edge — 23 tests each on CI | 92/92 passed; native Safari independent check pending |
+| Cross-browser | Chromium, Firefox, WebKit, Microsoft Edge — 23 tests each on CI | 92/92 passed + 5/5 real macOS Safari smoke checks; iOS not tested |
 | Optimized visuals | WebP, lazy loading, image dimensions, preload | Implemented and audited |
 | eCommerce | Catalogue, wishlist, cart, totals, quick-view, demo checkout | Implemented and tested; no payment |
-| Git | Public GitHub repository; commit history, CI workflows | Published and verified; Pages configuration pending |
+| Git | Public GitHub repository; commit history, CI workflows | Published and verified; GitHub Pages deployment succeeded |
 | PHP / MySQL | PDO parameterized search + SQL schema + Docker Compose | Isolated HTTP and actual MySQL smoke tests passed |
 | WordPress / theme + plugin | Child theme and WooCommerce shortcode plugin | Isolated WordPress/WooCommerce activation and smoke tests passed |
 | Shopify | Configurable Liquid collection section | Source-only; schema JSON checked |

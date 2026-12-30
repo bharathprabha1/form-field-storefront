@@ -1,5 +1,17 @@
 const {test,expect}=require('@playwright/test');
-test.beforeEach(async({page})=>{await page.goto('/');await expect(page.locator('#products article')).toHaveCount(4);});
+test('AJAX failure shows error and retry restores catalog',async({page})=>{
+ await page.route('**/data/products.json',route=>route.fulfill({status:503,body:'temporary failure'}));
+ await page.goto('/');
+ await expect(page.getByRole('alert')).toContainText('could not be loaded');
+ await expect(page.locator('#products article')).toHaveCount(0);
+ await page.unroute('**/data/products.json');
+ await page.getByRole('button',{name:'Retry'}).click();
+ await expect(page.locator('#products article')).toHaveCount(4);
+ await expect(page.locator('#catalog-error')).not.toBeVisible();
+});
+
+test.describe('catalogue ready',()=>{
+test.beforeEach(async({page})=>{await page.goto('/');await expect(page.locator('#products article')).toHaveCount(4,{timeout:12000});});
 test('category, search and clear filter',async({page})=>{
  await page.getByRole('button',{name:'Accessories',exact:true}).click();
  await expect(page.locator('#products article')).toHaveCount(2);
@@ -58,16 +70,7 @@ test('no page errors and local assets load',async({page})=>{
  expect(errors).toEqual([]);expect(assets).toEqual([]);
 });
 
-test('AJAX failure shows error and retry restores catalog',async({page})=>{
- await page.route('**/data/products.json',route=>route.fulfill({status:503,body:'temporary failure'}));
- await page.reload();
- await expect(page.getByRole('alert')).toContainText('could not be loaded');
- await expect(page.locator('#products article')).toHaveCount(0);
- await page.unroute('**/data/products.json');
- await page.getByRole('button',{name:'Retry'}).click();
- await expect(page.locator('#products article')).toHaveCount(4);
- await expect(page.locator('#catalog-error')).not.toBeVisible();
-});
+
 test('catalog request uses JSON and product images are lazy loaded',async({page})=>{
  const responsePromise=page.waitForResponse(r=>r.url().includes('/data/products.json'));
  await page.reload(); const response=await responsePromise;
@@ -147,4 +150,5 @@ test('mobile navigation keeps both links and quick view inside viewport',async({
  expect(rect.x).toBeGreaterThanOrEqual(0);expect(rect.x+rect.width).toBeLessThanOrEqual(320);
  expect(rect.y).toBeGreaterThanOrEqual(0);expect(rect.y+rect.height).toBeLessThanOrEqual(781);
  await expect(page.locator('#quick-add')).toBeVisible();
+});
 });

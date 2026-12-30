@@ -2,7 +2,7 @@
 
 An original, AI-assisted eCommerce frontend suite: HTML5/CSS3, Bootstrap 5, ES modules, jQuery AJAX, React 19, a design-to-code study, and optional commerce-platform source exercises.
 
-**[Live demo](https://form-field-storefront.recentbeaver16.chatgpt.site/)** · [React storefront](https://form-field-storefront.recentbeaver16.chatgpt.site/react/) · [Design study](https://form-field-storefront.recentbeaver16.chatgpt.site/design/) · [Public engineering evidence](https://form-field-storefront.recentbeaver16.chatgpt.site/evidence/) · [Job skills matrix](docs/JD_MATRIX.md) · [QA evidence](TESTING.md) · [Lighthouse report](docs/audits/lighthouse-mobile.html) · [Debugging notes](docs/DEVTOOLS.md)
+**[Live demo — GitHub Pages](https://bharathprabha1.github.io/form-field-storefront/)** · [Alternate live demo](https://form-field-storefront.recentbeaver16.chatgpt.site/) · [React storefront](https://form-field-storefront.recentbeaver16.chatgpt.site/react/) · [Design study](https://form-field-storefront.recentbeaver16.chatgpt.site/design/) · [Public engineering evidence](https://form-field-storefront.recentbeaver16.chatgpt.site/evidence/) · [Job skills matrix](docs/JD_MATRIX.md) · [QA evidence](TESTING.md) · [Lighthouse report](docs/audits/lighthouse-mobile.html) · [Debugging notes](docs/DEVTOOLS.md)
 
 > Portfolio demonstration only: no real checkout, customer data collection, or backend payment integration.
 
@@ -48,6 +48,7 @@ Custom breakpoints: 359px (full-width search/sort), 575px (stacked hero and mobi
 | Total Blocking Time | 0 ms |
 | Cumulative Layout Shift | 0 |
 | Browser regression tests | 92/92 across Chromium, Firefox, WebKit and Microsoft Edge |
+| Native macOS Safari smoke | 5/5 checks passed (Safari 27.2) |
 | React Lighthouse performance | 95/100 |
 | React accessibility, best practices, SEO | 100/100 each |
 | React LCP | 2.5 s |
@@ -70,7 +71,7 @@ npx playwright install chromium firefox webkit
 npm test
 ```
 To run Chromium and Firefox only: `npm test -- --project=chromium --project=firefox`.
-To test actual Microsoft Edge when installed, set environment variable `EDGE_TEST=1` and run `npm test -- --project=edge`. WebKit is a compatibility proxy, not the actual Safari browser. A separate native macOS Safari smoke workflow is configured.
+To test actual Microsoft Edge when installed, set environment variable `EDGE_TEST=1` and run `npm test -- --project=edge`. WebKit is a compatibility proxy, not the actual Safari browser. The separate [native macOS Safari smoke run](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574687520) passed five checks in Safari 27.2. It is not the full 23-case Playwright suite.
 
 Screenshots and Lighthouse runner scripts are under `scripts/`. With the server running, set `TEST_URL` if needed and use `node scripts/capture.cjs` or `node scripts/audit.mjs`; set `CHROMIUM_PATH` for a custom Chromium binary.
 
@@ -79,7 +80,7 @@ The [Local commerce integration smoke tests](https://github.com/bharathprabha1/f
 
 ## Deploy
 Static publish directory: `dist/`. The React bundle is checked in; rebuild with `npm run build` after changing JSX.
-- GitHub Pages: on the new repository open Settings → Pages, select **GitHub Actions** as source, then run the provided Deploy workflow on main. The Pages link becomes available after successful deployment.
+- GitHub Pages: [live storefront](https://bharathprabha1.github.io/form-field-storefront/) — deployed successfully on [run 52691602896](https://github.com/bharathprabha1/form-field-storefront/actions/runs/52691602896). The workflow publishes only dist, not a Jekyll build.
 - Netlify: import the repository, use an empty build command and publish directory dist. The included netlify.toml declares this.
 - Existing public deployment: [Form & Field](https://form-field-storefront.recentbeaver16.chatgpt.site/).
 

@@ -7,8 +7,8 @@ Before presenting this project as a personal portfolio, run it locally, understa
 3. Modify a CSS breakpoint or product JSON, predict the consequences and run the tests before committing. Explain why the cart stores IDs and quantities rather than trusted prices.
 4. Open the PSD using compatible image editing software, inspect its six raster layers, compare geometry and explain responsive adaptations.
 5. Install the optional PHP/MySQL Docker exercise and platform modules only in local/dev stores. PHP/MySQL and WordPress/WooCommerce passed CI runtime smoke tests; independently reproduce them yourself, and verify the remaining source-only modules. Never add live credentials to Git.
-6. Repeat the successful Edge checks on your own Windows laptop and run actual Safari from an available Apple device. Record browser/version, viewport, pass/fail and issues; do not count WebKit as Safari.
-7. The public GitHub repository is already published; enable Actions Pages in repository settings and create your own reviewed practice commits. Use the public Sites demo in the meantime.
+6. Repeat the successful Edge checks on your own Windows laptop and the native macOS Safari smoke checks if you have an Apple device. Record browser/version, viewport, pass/fail and issues; do not count WebKit as Safari or the desktop Safari smoke as iOS coverage.
+7. The public GitHub repository is already published; both the GitHub Pages and Sites demos are published. Create your own reviewed practice commits.
 
 ## Honest example discussion
 "I directed an AI-assisted storefront portfolio based on the job description. It includes two frontend implementations and automated browser evidence. I reviewed and practiced the code [only state the parts you personally completed]. The PHP and commerce-platform examples are local source exercises, not production client work."

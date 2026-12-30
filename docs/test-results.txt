@@ -51,3 +51,6 @@ Run: https://github.com/bharathprabha1/form-field-storefront/actions/runs/525735
 Linux Chromium + Firefox + WebKit: 69 passed (35.1s).
 Windows actual Microsoft Edge: 23 passed (17.6s).
 All 92/92 passed; these CI results supersede the local-only browser count.
+
+Native macOS Safari 27.2: 5/5 smoke checks passed (separate shorter suite).
+Run: https://github.com/bharathprabha1/form-field-storefront/actions/runs/52574687520

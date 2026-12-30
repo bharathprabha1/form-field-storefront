@@ -24,6 +24,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install msedge
-      - run: npm test -- --project=edge --workers=2
+      - run: npm test -- --project=edge --workers=1
         env:
           EDGE_TEST: '1'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: edge-test-failure-traces
+          path: test-results/
