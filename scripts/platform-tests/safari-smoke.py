@@ -31,16 +31,25 @@ try:
     def count(selector, total):
         wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, selector)) == total)
 
+    def center(selector):
+        element = find(selector)
+        driver.execute_script("arguments[0].scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'})", element)
+        wait.until(lambda d: d.execute_script("""
+            const r = arguments[0].getBoundingClientRect();
+            const t = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2);
+            return !!t && (t === arguments[0] || arguments[0].contains(t));
+        """, element))
+        return element
+
     def click(selector):
-        wait.until(lambda d: d.find_element(By.CSS_SELECTOR, selector).is_displayed())
-        find(selector).click()
+        center(selector).click()
 
     driver.get(BASE)
     driver.execute_script("localStorage.clear()")
     driver.refresh()
     count("#products article", 4)
     print("PASS: native Safari jQuery catalogue", flush=True)
-    Select(find("#sort")).select_by_value("low")
+    Select(center("#sort")).select_by_value("low")
     wait.until(lambda d: d.find_element(By.CSS_SELECTOR, "#products h3").text == "The Weekend Cap")
     print("PASS: native Safari sorting", flush=True)
     click('button[aria-label="Add The Field Tote to bag"]')
