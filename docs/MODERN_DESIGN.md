@@ -17,3 +17,5 @@ All campaign artwork was generated for this fictional demo, then converted to We
 
 ## QA correction
 The first redesigned branch run exposed a genuine transient overflow during bag opening: the drawer translated 14 px beyond the right viewport edge, violating responsive geometry in 14 Linux browser cases. The animation was changed to opacity-only, preserving the exact drawer box throughout. Existing geometry assertions were retained; see the follow-up workflow.
+
+The follow-up visual audit varied (89–94 performance on the classic storefront, 94 on React, with 100 across the other categories); Lighthouse identified the full Bootstrap bundle as a blocking resource. The shop pages now load concatenated licensed Bootstrap Reboot and Grid 5.3.8, plus four required local utility classes, rather than the entire framework stylesheet. Responsive campaign preload and moving the entrance effect off the hero heading further protect first paint.

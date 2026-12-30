@@ -29,7 +29,7 @@ test('search shortcut and reduced-motion preference preserve interaction',async(
  await expect(page.getByRole('searchbox')).toBeFocused();
  await page.getByRole('searchbox').fill('cap');
  await expect(page.locator('#products article')).toHaveCount(1);
- expect(await page.locator('.hero-copy h1').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+ expect(await page.locator('.hero-copy .primary-btn').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
  expect(await page.locator('.category-tile img').first().evaluate(el=>getComputedStyle(el).transitionDuration)).toBe('0s');
 });
 test('campaign responsive source, project links and all new sections load',async({page})=>{
