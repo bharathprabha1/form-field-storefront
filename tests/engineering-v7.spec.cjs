@@ -8,22 +8,36 @@ test('engineering studio comparison is accessible and keyboard adjustable',async
  await expect(page.locator('#profile-summary')).toContainText('React · median LCP');
  expect(await page.locator('.compare img').evaluateAll(images=>images.every(i=>i.complete&&i.naturalWidth===1440))).toBe(true);
 });
-test('lab contains mobile overflow and repairs isolated grid',async({page})=>{
- await page.setViewportSize({width:320,height:850});await page.goto('/engineering/lab.html');
- await expect(page.locator('#layout-status')).toContainText('overflow: yes');await page.locator('#layout-toggle').click();
- await expect(page.locator('#layout-status')).toContainText('overflow: no');
- expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
-});
-test('lab uses actual missing request and recovers with four products',async({page})=>{
+test('repaired lab grid fits every target viewport and both toggle states',async({page})=>{
  await page.goto('/engineering/lab.html');
- const missing=page.waitForResponse(r=>r.url().endsWith('intentionally-missing-catalog.json'));await page.locator('#bad-request').click();expect((await missing).status()).toBe(404);
- await expect(page.locator('#network-status')).toContainText('HTTP 404');
- await page.locator('#good-request').click();await expect(page.locator('#network-status')).toHaveText('HTTP 200 · 4 products loaded.');
+ for(const width of [320,375,768,1024,1440]){
+  await page.setViewportSize({width,height:850});
+  await expect(page.locator('#layout-status')).toContainText('overflow: no');
+  expect(await page.locator('#sample-frame').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  await page.locator('#layout-toggle').click();
+  await expect(page.locator('#layout-status')).toContainText('overflow: no');
+  expect(await page.locator('#sample-frame').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+ }
 });
-test('lab exposes intentional selector fault and working handler',async({page})=>{
- await page.goto('/engineering/lab.html');const error=page.waitForEvent('pageerror');
- await page.locator('#bad-handler').click();expect((await error).message).toMatch(/null|undefined/i);
+test('both lab catalog handlers load actual JSON and four products',async({page})=>{
+ await page.goto('/engineering/lab.html');
+ for(const id of ['bad-request','good-request']){
+  const response=page.waitForResponse(r=>r.url().endsWith('/data/products.json'));
+  await page.locator('#'+id).click();
+  const result=await response;
+  expect(result.status()).toBe(200);
+  expect(result.headers()['content-type']).toContain('application/json');
+  const json=await result.json();expect(Array.isArray(json)?json:json.products).toHaveLength(4);
+  await expect(page.locator('#network-status')).toHaveText('HTTP 200 · 4 products loaded.');
+ }
+});
+test('both lab handlers update status without runtime exceptions',async({page})=>{
+ const errors=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/engineering/lab.html');
+ await page.locator('#bad-handler').click();await expect(page.locator('#console-status')).toHaveText('Updated');
  await page.locator('#good-handler').click();await expect(page.locator('#console-status')).toHaveText('Repaired handler executed.');
+ expect(errors).toEqual([]);
 });
 test('lab bounded performance fixtures complete',async({page})=>{
  await page.goto('/engineering/lab.html');
