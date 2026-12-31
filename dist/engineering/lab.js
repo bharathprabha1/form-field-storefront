@@ -23,7 +23,7 @@ async function loadCatalog(path){
     if(id===requestId)status.textContent='HTTP '+response.status+' · '+products.length+' products loaded.';
   }catch(error){if(id===requestId)status.textContent='Request failed: '+error.message;}
 }
-byId('bad-request').addEventListener('click',()=>loadCatalog('intentionally-missing-catalog.json'));
+byId('bad-request').addEventListener('click',()=>loadCatalog('../data/products.json'));
 byId('good-request').addEventListener('click',()=>loadCatalog('../data/products.json'));
 byId('bad-handler').addEventListener('click',()=>{
   // Deliberately wrong ID: debug the exception; change to console-status in your local exercise.
