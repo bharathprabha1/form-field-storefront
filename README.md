@@ -137,3 +137,6 @@ src/                    React JSX source
 extras/                 optional platform and PHP/MySQL exercises
 .github/workflows/       CI and Pages deployment
 ```
+
+## V7 engineering review branch
+The [engineering studio](dist/engineering/index.html) is a separate additive upgrade. See [V7 engineering documentation](docs/v7/README.md), [personal Chrome DevTools workbook](docs/v7/PERSONAL_WORKBOOK.md), [platform customization exercises](docs/v7/PLATFORM_CUSTOMIZATION.md), [design geometry and pixel metrics](dist/engineering/design-results.json), and [performance profile](dist/engineering/profile-results.json). Run the branch locally using the setup above and open /engineering/. The intentional practice defects are isolated from the existing shop. No candidate completion or Adobe-tool usage is claimed. The live main-branch demo remains V6 until this review branch is merged.

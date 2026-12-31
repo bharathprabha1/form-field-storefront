@@ -1,0 +1,10 @@
+# Platform customization exercises
+## WooCommerce (development-only)
+Version 1.1 of the original shortcode supports a validated category slug and 2–4 desktop columns, plus sold-out labels:
+`[form_field_collection category="field-accessories" columns="3" limit="4"]`.
+In a disposable WordPress installation with Twenty Twenty-Five and WooCommerce, install the child theme and plugin under extras. Create category Field accessories (slug field-accessories); create two published visible products, assign one to the category, set it out of stock (ensure “hide out of stock items” is off). Add the shortcode to a test page; verify one item and stock label; change columns and category; view at 375 and 1440. Invalid columns fall back to four, and a missing category yields no products.
+The child theme adds the editor-selectable Field outline style to the core Button block. Select a Button block > Styles > Field outline, publish a local test page and inspect its contrast and focus.
+CI installs disposable WordPress + WooCommerce, checks activation, registration, category filtering, limit, out-of-stock, column fallback and registered editor style. See the actual platform workflow result; a source check alone is not a runtime pass. No client store or production WP account used.
+
+## Shopify (source-only until you test a store)
+In a Shopify development store or existing sandbox theme that you are authorized to edit, copy the section under extras/shopify/sections. Use an unpublished theme duplicate (do not edit a production store), add Form & Field collection from the theme editor, select a collection and adjust the desktop columns (2–4), quantity and custom sold-out text. Verify empty collection, product links, prices, and image loading. Check mobile columns, desktop columns, contrast and focus. Capture an editor screenshot and a storefront preview with no sensitive information. V7 statically verifies schema/settings and escaped output; Shopify Liquid/runtime verification is **not** claimed. No account/store creation or payment required for the repository exercise.

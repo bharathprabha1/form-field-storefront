@@ -9,3 +9,7 @@ Text Domain: form-field-child
 .wp-block-button__link{border-radius:3px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
 .wp-block-button__link:focus-visible,a:focus-visible{outline:3px solid #8c6628;outline-offset:3px}
 .wp-block-post-title a{text-decoration-thickness:1px;text-underline-offset:4px}
+.wp-block-button.is-style-form-field-outline .wp-block-button__link{
+  background:transparent;color:var(--ff-green);border:1px solid currentColor;border-radius:24px;
+}
+.wp-block-button.is-style-form-field-outline .wp-block-button__link:hover{background:var(--ff-green);color:#fff}
