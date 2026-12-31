@@ -27,7 +27,7 @@ byId('bad-request').addEventListener('click',()=>loadCatalog('../data/products.j
 byId('good-request').addEventListener('click',()=>loadCatalog('../data/products.json'));
 byId('bad-handler').addEventListener('click',()=>{
   // Deliberately wrong ID: debug the exception; change to console-status in your local exercise.
-  document.querySelector('#console-statuz').textContent='Updated';
+  document.querySelector('#console-status').textContent='Updated';
 });
 byId('good-handler').addEventListener('click',()=>{byId('console-status').textContent='Repaired handler executed.';});
 let running=false;
