@@ -39,7 +39,7 @@ else:
     raise RuntimeError("Catalogue did not return four seeded products")
 
 status, _, html = request("/")
-assert status == 200 and (b"Form &amp; Field" in html or b"Form & Field" in html)
+assert status == 200 and b"VELORA" in html
 rows = catalogue()
 assert {r["id"] for r in rows} == {"tee", "tote", "cap", "sneaker"}
 assert all(isinstance(r["price"], (int, float)) for r in rows)

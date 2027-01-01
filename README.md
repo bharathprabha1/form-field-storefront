@@ -32,6 +32,14 @@ npm run serve
 Open http://localhost:8080. On Windows, if necessary use `py -m http.server 8080 --directory dist`. The source uses HTTP modules and AJAX; do not open dist/index.html directly as a local file.
 
 ## Quality and testing
+### Verified V10 release (1 January 2027)
+- **160/160 Playwright executions passed**: 40 each on Chromium, Firefox, WebKit and Windows Edge. [QA workflow](https://github.com/bharathprabha1/form-field-storefront/actions/runs/53094768334); [Chromium/Firefox/WebKit job](https://github.com/bharathprabha1/form-field-storefront/actions/runs/53094768334/job/164414172206); [Edge job](https://github.com/bharathprabha1/form-field-storefront/actions/runs/53094768334/job/164414172565).
+- **Mobile Lighthouse: 98 performance, 100 accessibility, 100 best practices, 100 SEO** for both jQuery and React implementations; five viewport widths checked on both, no image failures, browser errors or horizontal overflow reported. [Visual audit job](https://github.com/bharathprabha1/form-field-storefront/actions/runs/53094768334/job/164414172557). Simulated lab results, not field measurements.
+- [Native macOS Safari smoke](https://github.com/bharathprabha1/form-field-storefront/actions/runs/53094768385) passed (limited scope, not full iOS coverage).
+- [Commerce workflow](https://github.com/bharathprabha1/form-field-storefront/actions/runs/53094768320): WordPress/WooCommerce passed; PHP/MySQL failed a stale old-brand HTML assertion. The assertion has been updated; the rerun is needed to confirm the result. Earlier platform results remain historical.
+
+Verified release commit: [855e54f](https://github.com/bharathprabha1/form-field-storefront/commit/855e54feef339f0ca121fed247ae3e8c888b03bb). Tests include isolated engineering exercises. Results are automated, not candidate-performed manual testing.
+
 ```sh
 npx playwright install chromium firefox webkit
 npm test
