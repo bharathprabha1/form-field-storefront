@@ -11,7 +11,7 @@
   },
   {
     "id": "tote",
-    "name": "The Field Tote",
+    "name": "The Velora Tote",
     "category": "Accessories",
     "detail": "Olive / Canvas",
     "price": 38,
@@ -38,5 +38,85 @@
     "tag": "New",
     "alt": "Tan suede low-top sneakers",
     "description": "A casual low-top sneaker in warm sand suede with a simple silhouette, made to pair with everyday outfits."
+  },
+  {
+    "id": "sweatshirt",
+    "name": "The Studio Sweatshirt",
+    "category": "Apparel",
+    "detail": "Olive / Cotton fleece",
+    "price": 56,
+    "tag": "New",
+    "alt": "Olive Cotton fleece Studio Sweatshirt",
+    "description": "A relaxed crewneck with a soft brushed interior and a clean, understated shape."
+  },
+  {
+    "id": "linen-shirt",
+    "name": "The Weekday Linen Shirt",
+    "category": "Apparel",
+    "detail": "Oat / Linen",
+    "price": 64,
+    "tag": "New",
+    "alt": "Oat Linen Weekday Linen Shirt",
+    "description": "A breathable button-front shirt with an easy fit and a naturally textured finish."
+  },
+  {
+    "id": "desert-boot",
+    "name": "The Desert Boot",
+    "category": "Footwear",
+    "detail": "Tan / Suede",
+    "price": 98,
+    "tag": "New",
+    "alt": "Tan Suede Desert Boot",
+    "description": "Warm-toned lace-up ankle boots with a simple profile for everyday versatility."
+  },
+  {
+    "id": "slide",
+    "name": "The Sunday Slide",
+    "category": "Footwear",
+    "detail": "Espresso / Textured upper",
+    "price": 52,
+    "tag": "New",
+    "alt": "Espresso Textured upper Sunday Slide",
+    "description": "A minimalist slip-on sandal with a broad strap and easy, relaxed styling."
+  },
+  {
+    "id": "scarf",
+    "name": "The Soft Knit Scarf",
+    "category": "Accessories",
+    "detail": "Sage / Knit",
+    "price": 34,
+    "tag": "New",
+    "alt": "Sage Knit Soft Knit Scarf",
+    "description": "A textured knitted scarf with fringe and a soft muted green tone."
+  },
+  {
+    "id": "crossbody",
+    "name": "The Daytrip Crossbody",
+    "category": "Accessories",
+    "detail": "Cognac / Textured finish",
+    "price": 72,
+    "tag": "New",
+    "alt": "Cognac Textured finish Daytrip Crossbody",
+    "description": "A compact crossbody bag with an adjustable strap and a neatly shaped flap."
+  },
+  {
+    "id": "socks",
+    "name": "The Everyday Crew Socks",
+    "category": "Apparel",
+    "detail": "Charcoal / Rib knit",
+    "price": 16,
+    "tag": "New",
+    "alt": "Charcoal Rib knit Everyday Crew Socks",
+    "description": "Soft ribbed crew socks in a versatile dark charcoal shade."
+  },
+  {
+    "id": "slip-on",
+    "name": "The Harbor Slip-On",
+    "category": "Footwear",
+    "detail": "Sand / Canvas",
+    "price": 59,
+    "tag": "New",
+    "alt": "Sand Canvas Harbor Slip-On",
+    "description": "A light neutral slip-on with elastic panels and a simple low-profile sole."
   }
 ]

@@ -1,0 +1,254 @@
+{
+  "browser": "158.0.8127.0",
+  "geometry": {
+    ".study": {
+      "target": {
+        "x": 40,
+        "y": 80,
+        "width": 1360,
+        "height": 520
+      },
+      "actual": {
+        "x": 40,
+        "y": 80,
+        "width": 1360,
+        "height": 520
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    ".copy": {
+      "target": {
+        "x": 40,
+        "y": 80,
+        "width": 680,
+        "height": 520
+      },
+      "actual": {
+        "x": 40,
+        "y": 80,
+        "width": 680,
+        "height": 520
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    ".kicker": {
+      "target": {
+        "x": 104,
+        "y": 164,
+        "width": 552,
+        "height": 18
+      },
+      "actual": {
+        "x": 104,
+        "y": 164,
+        "width": 552,
+        "height": 18
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "h1": {
+      "target": {
+        "x": 104,
+        "y": 206,
+        "width": 552,
+        "height": 152
+      },
+      "actual": {
+        "x": 104,
+        "y": 206,
+        "width": 552,
+        "height": 152
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    ".description": {
+      "target": {
+        "x": 104,
+        "y": 382,
+        "width": 350,
+        "height": 54
+      },
+      "actual": {
+        "x": 104,
+        "y": 382,
+        "width": 350,
+        "height": 54
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    ".action": {
+      "target": {
+        "x": 104,
+        "y": 464,
+        "height": 48,
+        "width": 188
+      },
+      "actual": {
+        "x": 104,
+        "y": 464,
+        "width": 188,
+        "height": 48
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "height": 0,
+        "width": 0
+      }
+    },
+    ".study>img": {
+      "target": {
+        "x": 720,
+        "y": 80,
+        "width": 680,
+        "height": 520
+      },
+      "actual": {
+        "x": 720,
+        "y": 80,
+        "width": 680,
+        "height": 520
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    }
+  },
+  "responsive": [
+    {
+      "viewport": 320,
+      "width": 320
+    },
+    {
+      "viewport": 375,
+      "width": 375
+    },
+    {
+      "viewport": 768,
+      "width": 768
+    },
+    {
+      "viewport": 1024,
+      "width": 1024
+    },
+    {
+      "viewport": 1440,
+      "width": 1440
+    }
+  ],
+  "reference_sha256": "cb472d4416de02fe6c348e7c721813e290c240e91e6a8378c886cba62760f768",
+  "capture_sha256": "e03443e3c02d92ead168c56dd61ea4d45d5d9b881aa4ab138dc781d5388d71bd",
+  "captured_at_utc": "2026-12-31T07:14:48.954510+00:00",
+  "image_size": [
+    1440,
+    600
+  ],
+  "overall": {
+    "normalized_rmse": 0.038833,
+    "pixels_with_any_channel_delta_gt_12": 6315,
+    "pixel_count": 864000,
+    "fraction_gt_12": 0.007309
+  },
+  "regions": {
+    "header": {
+      "box": [
+        0,
+        0,
+        1440,
+        80
+      ],
+      "normalized_rmse": 0.078637,
+      "pixels_with_any_channel_delta_gt_12": 2405,
+      "pixel_count": 115200,
+      "fraction_gt_12": 0.020877
+    },
+    "copy_panel": {
+      "box": [
+        40,
+        80,
+        720,
+        600
+      ],
+      "normalized_rmse": 0.040725,
+      "pixels_with_any_channel_delta_gt_12": 3909,
+      "pixel_count": 353600,
+      "fraction_gt_12": 0.011055
+    },
+    "photo": {
+      "box": [
+        720,
+        80,
+        1400,
+        600
+      ],
+      "normalized_rmse": 0.003411,
+      "pixels_with_any_channel_delta_gt_12": 1,
+      "pixel_count": 353600,
+      "fraction_gt_12": 3e-06
+    },
+    "headline": {
+      "box": [
+        104,
+        195,
+        656,
+        360
+      ],
+      "normalized_rmse": 0.040847,
+      "pixels_with_any_channel_delta_gt_12": 1463,
+      "pixel_count": 91080,
+      "fraction_gt_12": 0.016063
+    },
+    "button": {
+      "box": [
+        104,
+        464,
+        292,
+        512
+      ],
+      "normalized_rmse": 0.190471,
+      "pixels_with_any_channel_delta_gt_12": 1144,
+      "pixel_count": 9024,
+      "fraction_gt_12": 0.126773
+    }
+  },
+  "method": "RGB pixel RMSE / 255; fraction of pixels where any RGB channel differs by >12. Lower is better, not a matching percentage. Browser font rasterization and resampling may vary. The input reference is unchanged.",
+  "baseline": {
+    "normalized_rmse": 0.086321,
+    "pixels_with_any_channel_delta_gt_12": 18752,
+    "pixel_count": 864000,
+    "fraction_gt_12": 0.021704,
+    "capture_sha256": "05af8b18fd53af7401433307e7f18f78186a54e3915d187e03f8cca8d83f857b",
+    "method": "Same Chromium environment, V7 inner text calibration disabled. Reference unchanged."
+  },
+  "relative_rmse_reduction": 0.550133,
+  "geometry_checks": 28,
+  "max_geometry_delta_css_px": 0
+}

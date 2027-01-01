@@ -6,42 +6,42 @@ test('AJAX failure shows error and retry restores catalog',async({page})=>{
  await expect(page.locator('#products article')).toHaveCount(0);
  await page.unroute('**/data/products.json');
  await page.getByRole('button',{name:'Retry'}).click();
- await expect(page.locator('#products article')).toHaveCount(4);
+ await expect(page.locator('#products article')).toHaveCount(12);
  await expect(page.locator('#catalog-error')).not.toBeVisible();
 });
 
 test.describe('catalogue ready',()=>{
-test.beforeEach(async({page})=>{await page.goto('/');await expect(page.locator('#products article')).toHaveCount(4,{timeout:12000});});
+test.beforeEach(async({page})=>{await page.goto('/');await expect(page.locator('#products article')).toHaveCount(12,{timeout:12000});});
 test('category, search and clear filter',async({page})=>{
  await page.getByRole('button',{name:'Accessories',exact:true}).click();
- await expect(page.locator('#products article')).toHaveCount(2);
+ await expect(page.locator('#products article')).toHaveCount(4);
  await page.getByRole('searchbox').fill('cap');
  await expect(page.locator('#products article')).toHaveCount(1);
  await expect(page.getByRole('heading',{name:'The Weekend Cap'})).toBeVisible();
  await page.getByRole('searchbox').fill('unknown');
  await expect(page.getByText('No products found')).toBeVisible();
  await page.getByRole('button',{name:'Clear filters'}).click();
- await expect(page.locator('#products article')).toHaveCount(4);
+ await expect(page.locator('#products article')).toHaveCount(12);
 });
 test('price sort in both directions',async({page})=>{
  await page.getByLabel('Sort products').selectOption('low');
- await expect(page.locator('#products h3').first()).toHaveText('The Weekend Cap');
+ await expect(page.locator('#products h3').first()).toHaveText('The Everyday Crew Socks');
  await page.getByLabel('Sort products').selectOption('high');
- await expect(page.locator('#products h3').first()).toHaveText('The Day Sneaker');
+ await expect(page.locator('#products h3').first()).toHaveText('The Desert Boot');
 });
 test('cart total, quantity, persistence, removal and demo',async({page})=>{
- await page.getByRole('button',{name:'Add The Field Tote to bag'}).click();
+ await page.getByRole('button',{name:'Add The Velora Tote to bag'}).click();
  await page.getByRole('button',{name:'Add The Everyday Tee to bag'}).click();
  await page.getByRole('button',{name:'Open shopping bag, 2 items'}).click();
  await expect(page.locator('#subtotal')).toHaveText('$66.00');
- await page.getByRole('button',{name:'Increase The Field Tote quantity'}).click();
+ await page.getByRole('button',{name:'Increase The Velora Tote quantity'}).click();
  await expect(page.locator('#subtotal')).toHaveText('$104.00');
  await page.getByRole('button',{name:'Review demo order'}).click();
  await expect(page.locator('#checkout-message')).toContainText('No order or payment was submitted');
  await page.reload();
  await page.getByRole('button',{name:'Open shopping bag, 3 items'}).click();
  await expect(page.locator('#subtotal')).toHaveText('$104.00');
- await page.getByRole('button',{name:'Remove The Field Tote'}).click();
+ await page.getByRole('button',{name:'Remove The Velora Tote'}).click();
  await page.getByRole('button',{name:'Remove The Everyday Tee'}).click();
  await expect(page.locator('#subtotal')).toHaveText('$0.00');
  await expect(page.getByRole('button',{name:'Review demo order'})).toBeDisabled();
@@ -53,7 +53,7 @@ for(const width of [320,375,768,1024,1440]){
  test(`responsive layout at ${width}px`,async({page})=>{
   await page.setViewportSize({width,height:900});
   await expect(page.getByRole('heading',{level:1})).toBeVisible();
-  await expect(page.locator('#products article')).toHaveCount(4);
+  await expect(page.locator('#products article')).toHaveCount(12);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.getByRole('button',{name:'Add The Everyday Tee to bag'}).click();
   await page.locator('#open-bag').click();
@@ -66,7 +66,7 @@ for(const width of [320,375,768,1024,1440]){
 test('no page errors and local assets load',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const assets=[]; page.on('response',r=>{if(r.status()>=400)assets.push(r.url());});
- await page.reload();await expect(page.locator('#products article')).toHaveCount(4);
+ await page.reload();await expect(page.locator('#products article')).toHaveCount(12);
  expect(errors).toEqual([]);expect(assets).toEqual([]);
 });
 
@@ -75,11 +75,12 @@ test('catalog request uses JSON and product images are lazy loaded',async({page}
  const responsePromise=page.waitForResponse(r=>r.url().includes('/data/products.json'));
  await page.reload(); const response=await responsePromise;
  expect(response.ok()).toBeTruthy();
- expect((await response.json()).length).toBe(4);
- await expect(page.locator('#products img[loading="lazy"]')).toHaveCount(4);
+ expect((await response.json()).length).toBe(12);
+ await expect(page.locator('#products img[loading="lazy"]')).toHaveCount(12);
 });
 test('375px product prices align and 320px search has full row',async({page})=>{
  await page.setViewportSize({width:375,height:900});
+ await page.locator('.product-enter').last().evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
  const prices=await page.locator('#products .price').evaluateAll(nodes=>nodes.map(n=>Math.round(n.getBoundingClientRect().top)));
  expect(prices[0]).toBe(prices[1]);
  expect(prices[2]).toBe(prices[3]);
@@ -108,12 +109,12 @@ test('wishlist persists, filters and removes saved items',async({page})=>{
  await expect(page.locator('#products article')).toHaveCount(0);
  await expect(page.locator('#empty-message')).toContainText('No saved items');
  await page.getByRole('button',{name:'Clear filters'}).click();
- await expect(page.locator('#products article')).toHaveCount(4);
+ await expect(page.locator('#products article')).toHaveCount(12);
 });
 test('quick view validates quantity, adds items and restores focus',async({page})=>{
- const view=page.getByRole('button',{name:'View details for The Field Tote'});
+ const view=page.getByRole('button',{name:'View details for The Velora Tote'});
  await view.click();
- await expect(page.locator('#quick-title')).toHaveText('The Field Tote');
+ await expect(page.locator('#quick-title')).toHaveText('The Velora Tote');
  await expect(page.locator('#quick-description')).toContainText('canvas carryall');
  await page.locator('#quick-quantity').fill('0');
  await page.locator('#quick-add').click();

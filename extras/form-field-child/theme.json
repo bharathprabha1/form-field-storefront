@@ -3,7 +3,7 @@
   "settings": {
     "color": {
       "palette": [
-        {"slug":"form-field-green","name":"Field Green","color":"#334b3b"},
+        {"slug":"form-field-green","name":"VELORA Green","color":"#334b3b"},
         {"slug":"form-field-cream","name":"Cream","color":"#f7f6f1"},
         {"slug":"form-field-ink","name":"Ink","color":"#202b26"}
       ]

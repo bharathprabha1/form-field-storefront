@@ -1,1 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Form & Field React storefront demo"><link rel="icon" href="data:,"><title>Form & Field — React Shop</title><link rel="preload" as="image" href="../assets/tote.webp" fetchpriority="high"><link rel="modulepreload" href="shop.js"><link rel="stylesheet" href="../vendor/bootstrap-core.min.css"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="react.css"><link rel="stylesheet" href="../modern.css"><link rel="stylesheet" href="../edition.css"></head><body class="react-modern edition-v8"><div id="root"></div><noscript>This React catalogue requires JavaScript. <a href="../index.html">Return to the original storefront</a>.</noscript><script type="module" src="shop.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VELORA React storefront demo"><link rel="icon" href="../assets/velora-icon.png" type="image/png"><title>VELORA — Elevate the everyday | React Shop</title><link rel="preload" as="image" href="../assets/tote.webp" fetchpriority="high"><link rel="modulepreload" href="shop.js"><link rel="stylesheet" href="../vendor/bootstrap-core.min.css"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="react.css"><link rel="stylesheet" href="../modern.css"><link rel="stylesheet" href="../edition.css"><link rel="stylesheet" href="../v9.css"><link rel="stylesheet" href="../velora.css"><script>(function(){
+  var root=document.documentElement;
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('velora-intro-seen')) return;
+    sessionStorage.setItem('velora-intro-seen','1');
+  } catch(e) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; }
+  root.classList.add('velora-intro-active','velora-intro-pending');
+  function finish(){
+    root.classList.remove('velora-intro-active','velora-intro-pending');
+    window.removeEventListener('pointerdown',finish,true);
+    window.removeEventListener('keydown',finish,true);
+  }
+  window.addEventListener('pointerdown',finish,{capture:true,once:true});
+  window.addEventListener('keydown',finish,{capture:true,once:true});
+  function arm(){
+    root.classList.remove('velora-intro-pending');
+    var splash=document.querySelector('.velora-splash');
+    if(splash) splash.addEventListener('animationend',function(e){if(e.target===splash && e.animationName==='velora-exit')finish();});
+    window.setTimeout(finish,1950);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm,{once:true});else arm();
+})();
+</script></head><body class="react-modern edition-v8 edition-v9"><div class="velora-splash" aria-hidden="true"><div class="velora-splash-inner"><div class="velora-splash-mark"><span style="--n:0">V</span><span style="--n:1">E</span><span style="--n:2">L</span><span style="--n:3">O</span><span style="--n:4">R</span><span style="--n:5">A</span><span style="--n:6" class="splash-dot">.</span></div><div class="velora-splash-line"></div><p class="velora-splash-tagline">Elevate the everyday</p></div></div><div id="root"></div><noscript>This React catalogue requires JavaScript. <a href="../index.html">Return to the original storefront</a>.</noscript><script type="module" src="shop.js"></script></body></html>

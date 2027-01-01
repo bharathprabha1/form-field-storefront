@@ -1,0 +1,26 @@
+/* VELORA visual identity and short, non-blocking opening signature. */
+:root{--velora-dark:#172f23;--velora-accent:#ddec9d}
+.edition-v9 .wordmark,.wordmark.velora-wordmark{font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(1.55rem,3vw,2.35rem)!important;font-weight:700!important;letter-spacing:.09em!important;white-space:nowrap;line-height:1;color:#20382a;text-decoration:none}
+.wordmark.velora-wordmark .dot{color:#728a42}
+.velora-lockup{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.velora-lockup .brand-tagline{font:600 8px/1.2 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#526158}
+.velora-splash{display:none}
+html.velora-intro-active .velora-splash{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,#34563d 0%,#172f23 59%,#11271d 100%);color:#fbf8ef;animation:velora-exit .48s 1.35s cubic-bezier(.55,0,.2,1) both}
+.velora-splash::before,.velora-splash::after{content:"";position:absolute;left:50%;top:50%;width:clamp(270px,60vw,760px);aspect-ratio:1;border:1px solid #d8ec942b;border-radius:50%;transform:translate(-50%,-50%);animation:velora-orbit 1.4s ease-out both}
+.velora-splash::after{width:clamp(320px,70vw,900px);border-color:#d8ec9417;animation-delay:.06s}
+.velora-splash-inner{position:relative;z-index:1;text-align:center;width:min(94vw,680px);padding:25px}
+.velora-splash-mark{font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.5rem,13vw,8.25rem);letter-spacing:.10em;font-weight:400;line-height:1.02;display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden}
+.velora-splash-mark span{display:inline-block;animation:velora-letter .65s cubic-bezier(.19,.8,.3,1) both;animation-delay:calc(var(--n)*55ms)}
+.velora-splash-mark .splash-dot{color:var(--velora-accent);margin-left:-.035em}
+.velora-splash-line{height:1px;width:min(120px,25vw);background:var(--velora-accent);margin:23px auto 17px;transform-origin:center;animation:velora-line .55s .22s ease both}
+.velora-splash-tagline{font:500 clamp(.7rem,2.8vw,1rem)/1.5 Arial,sans-serif;letter-spacing:.27em;text-transform:uppercase;color:#e3eabf;margin:0;animation:velora-tag .55s .27s ease both}
+@keyframes velora-letter{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes velora-line{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes velora-tag{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes velora-orbit{from{transform:translate(-50%,-50%) scale(.68);opacity:0}to{transform:translate(-50%,-50%) scale(1.12);opacity:1}}
+@keyframes velora-exit{from{opacity:1;clip-path:inset(0)}to{opacity:0;clip-path:inset(0 0 100% 0);visibility:hidden}}
+html.velora-intro-active .hero-copy .eyebrow,html.velora-intro-active .hero-copy h1 span,html.velora-intro-active .hero-copy h1 em,html.velora-intro-active .hero-description,html.velora-intro-active .hero-copy .primary-btn,html.velora-intro-active .hero-subline,html.velora-intro-active .hero-photo img,html.velora-intro-active .hero-stamp{animation-play-state:paused}
+@media(max-width:767px){.velora-lockup .brand-tagline{font-size:7px;letter-spacing:.07em}.velora-splash-mark{letter-spacing:.07em}.velora-splash-tagline{letter-spacing:.2em}}
+@media(prefers-reduced-motion:reduce){html.velora-intro-active .velora-splash{display:none!important}html.velora-intro-active .hero-copy *{animation-play-state:running!important}}
+
+html.velora-intro-pending .velora-splash,html.velora-intro-pending .velora-splash *,html.velora-intro-pending .velora-splash::before,html.velora-intro-pending .velora-splash::after{animation-play-state:paused!important}

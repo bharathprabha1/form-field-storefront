@@ -2,7 +2,7 @@
 export async function loadCatalog() {
   const rows = await window.jQuery.ajax({url:new URL('./data/products.json',import.meta.url).href,dataType:'json',timeout:8000});
   if (!Array.isArray(rows) || !rows.length) throw new Error('Invalid catalog');
-  const allowed = new Set(['tee','tote','cap','sneaker']);
+  const allowed = new Set(['tee','tote','cap','sneaker','sweatshirt','linen-shirt','desert-boot','slide','scarf','crossbody','socks','slip-on']);
   const seen = new Set();
   const strings = ['name','category','detail','tag','alt','description'];
   for (const row of rows) {

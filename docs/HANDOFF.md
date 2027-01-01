@@ -1,3 +1,5 @@
+> **Current release: VELORA V10 — Elevate the everyday.** See [release notes](VELORA_V10.md) and [verification scope](../TESTING.md). Earlier results below are historical, not V10 measurements. Existing repository URLs remain compatible.
+
 # Candidate handoff
 Before presenting this project as a personal portfolio, run it locally, understand the implementation and complete a small change yourself. Describe it as AI-assisted rather than claiming independent implementation.
 

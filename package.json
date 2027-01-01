@@ -1,6 +1,6 @@
 {
-  "name": "form-field-storefront",
-  "version": "4.0.0",
+  "name": "velora-storefront",
+  "version": "10.0.0",
   "description": "Responsive dual-implementation storefront: Bootstrap, jQuery and React",
   "scripts": {
     "test": "playwright test",

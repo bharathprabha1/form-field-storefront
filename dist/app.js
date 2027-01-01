@@ -1,4 +1,4 @@
-/* Form & Field — catalog, filters and persistent demo shopping bag. */
+/* VELORA — catalog, filters and persistent demo shopping bag. */
 'use strict';
 import {loadCatalog,escapeHTML,money} from './catalog.js';
 const $ = window.jQuery;
@@ -35,14 +35,14 @@ function saveBag(){try{localStorage.setItem(KEY,JSON.stringify(bag));}catch{/* s
 function renderProducts(){
  if(!catalogReady)return;
  const q=$('#search').val().trim().toLowerCase(), sort=$('#sort').val();
- let items=PRODUCTS.filter(p=>(!savedOnly||saved.has(p.id))&&(category==='All'||p.category===category)&&[p.name,p.category,p.detail].join(' ').toLowerCase().includes(q));
+ let items=PRODUCTS.filter(p=>(!savedOnly||saved.has(p.id))&&(category==='All'||(category==='New'?p.tag==='New':p.category===category))&&[p.name,p.category,p.detail].join(' ').toLowerCase().includes(q));
  if(sort==='low')items.sort((a,b)=>a.price-b.price);
  if(sort==='high')items.sort((a,b)=>b.price-a.price);
  if(sort==='name')items.sort((a,b)=>a.name.localeCompare(b.name));
  $('#saved-count').text(saved.size);
  $('#result-count').text(items.length+' '+(items.length===1?'product':'products'));
  // Catalog IDs are validated; dynamic text is escaped before HTML interpolation.
- $('#products').html(items.map(p=>`<div class="col-6 col-lg-3"><article class="product-card"><div class="product-image photo"><img src="assets/${p.id}.webp" alt="${escapeHTML(p.alt)}" width="620" height="620" loading="lazy" decoding="async">${p.tag?'<span class="tag">'+escapeHTML(p.tag)+'</span>':''}<button class="save-product" type="button" data-id="${p.id}" aria-label="Save ${escapeHTML(p.name)}" aria-pressed="${saved.has(p.id)}"><span aria-hidden="true">${saved.has(p.id)?'♥':'♡'}</span></button></div><div class="product-info"><div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.detail)}</p></div><span class="price">${money(p.price)}</span></div><button class="detail-link" type="button" data-id="${p.id}" aria-label="View details for ${escapeHTML(p.name)}">View details</button><button class="outline-btn add" data-id="${p.id}" type="button" aria-label="Add ${escapeHTML(p.name)} to bag">Add to bag</button></article></div>`).join(''));
+ $('#products').html(items.map((p,i)=>`<div class="col-6 col-lg-3 product-enter" style="--item-order:${Math.min(i,7)}"><article class="product-card"><div class="product-image photo"><img src="assets/${p.id}.webp" alt="${escapeHTML(p.alt)}" width="620" height="620" loading="lazy" decoding="async">${p.tag?'<span class="tag">'+escapeHTML(p.tag)+'</span>':''}<button class="save-product" type="button" data-id="${p.id}" aria-label="Save ${escapeHTML(p.name)}" aria-pressed="${saved.has(p.id)}"><span aria-hidden="true">${saved.has(p.id)?'♥':'♡'}</span></button></div><div class="product-info"><div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.detail)}</p></div><span class="price">${money(p.price)}</span></div><button class="detail-link" type="button" data-id="${p.id}" aria-label="View details for ${escapeHTML(p.name)}">View details</button><button class="outline-btn add" data-id="${p.id}" type="button" aria-label="Add ${escapeHTML(p.name)} to bag">Add to bag</button></article></div>`).join(''));
  $('#empty').prop('hidden',items.length!==0);
  $('#empty-message').text(savedOnly?'No saved items match these filters.':'Try another search or category.');
 }
@@ -112,6 +112,8 @@ $(function(){
  }
  $('#products').on('click','.detail-link',function(){openQuick($(this).data('id'),this);});
  $('#featured-detail').on('click',function(){openQuick('tote',this);});
+ $('[data-launch-id]').on('click',function(){openQuick($(this).data('launch-id'),this);});
+ $('#shop-new').on('click',function(e){e.preventDefault();setSavedFilter(false);$('#search').val('');$('.filter[data-category="New"]').trigger('click');document.getElementById('collection-title').focus({preventScroll:true});document.getElementById('collection').scrollIntoView({block:'start'});});
  $('[data-collection-category],#view-all-essentials').on('click',function(e){
   e.preventDefault();const selected=$(this).attr('data-collection-category')||'All';
   setSavedFilter(false);$('#search').val('');$('.filter').filter(function(){return $(this).data('category')===selected;}).trigger('click');

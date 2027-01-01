@@ -19,7 +19,7 @@ const fs=require('node:fs');
  fs.writeFileSync('docs/responsive-results.json',JSON.stringify(rows,null,2)+'\n');
  const featurePage=await browser.newPage({viewport:{width:1440,height:950},deviceScaleFactor:1});
  await featurePage.goto(process.env.TEST_URL||'http://127.0.0.1:8080/');
- await featurePage.getByRole('button',{name:'View details for The Field Tote'}).click();
+ await featurePage.getByRole('button',{name:'View details for The Velora Tote'}).click();
  await featurePage.locator('#quick-image').evaluate(async i=>{await i.decode()});
  await featurePage.screenshot({path:'docs/screenshots/quick-view.png',animations:'disabled'});
  await featurePage.locator('#quick-quantity').fill('3');

@@ -1,22 +1,22 @@
 const {test,expect}=require('@playwright/test');
 test('editorial category navigation updates catalogue and focus',async({page})=>{
  await page.goto('/');
- await expect(page.locator('#products article')).toHaveCount(4,{timeout:12000});
+ await expect(page.locator('#products article')).toHaveCount(12,{timeout:12000});
  await page.getByRole('button',{name:'Browse accessories collection'}).click();
- await expect(page.locator('#products article')).toHaveCount(2);
+ await expect(page.locator('#products article')).toHaveCount(4);
  await expect(page.getByRole('button',{name:'Accessories',exact:true})).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('#collection-title')).toBeFocused();
  await page.getByRole('button',{name:'Browse footwear collection'}).click();
- await expect(page.locator('#products article')).toHaveCount(1);
- await expect(page.locator('#products h3')).toHaveText('The Day Sneaker');
- await page.getByRole('link',{name:'View all essentials'}).click();
  await expect(page.locator('#products article')).toHaveCount(4);
+ await expect(page.locator('#products h3').first()).toHaveText('The Day Sneaker');
+ await page.getByRole('link',{name:'View all essentials'}).click();
+ await expect(page.locator('#products article')).toHaveCount(12);
 });
 test('campaign quick view and focus restoration work',async({page})=>{
  await page.goto('/');
- await expect(page.locator('#products article')).toHaveCount(4,{timeout:12000});
+ await expect(page.locator('#products article')).toHaveCount(12,{timeout:12000});
  await page.getByRole('button',{name:'Explore featured tote'}).click();
- await expect(page.getByRole('dialog',{name:'The Field Tote'})).toBeVisible();
+ await expect(page.getByRole('dialog',{name:'The Velora Tote'})).toBeVisible();
  await expect(page.locator('#quick-price')).toHaveText('$38.00');
  await page.keyboard.press('Escape');
  await expect(page.getByRole('button',{name:'Explore featured tote'})).toBeFocused();
@@ -24,7 +24,7 @@ test('campaign quick view and focus restoration work',async({page})=>{
 test('search shortcut and reduced-motion preference preserve interaction',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/');
- await expect(page.locator('#products article')).toHaveCount(4,{timeout:12000});
+ await expect(page.locator('#products article')).toHaveCount(12,{timeout:12000});
  await page.keyboard.press('/');
  await expect(page.getByRole('searchbox')).toBeFocused();
  await page.getByRole('searchbox').fill('cap');

@@ -1,3 +1,5 @@
+> **Current release: VELORA V10 — Elevate the everyday.** See [release notes](VELORA_V10.md) and [verification scope](../TESTING.md). Earlier results below are historical, not V10 measurements. Existing repository URLs remain compatible.
+
 # Version 6 — editorial visual upgrade
 An original AI-assisted design, independent of any existing retailer. The design-to-code PSD study remains unchanged as a separate exercise.
 

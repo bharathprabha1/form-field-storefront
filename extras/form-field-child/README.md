@@ -1,4 +1,4 @@
-# Form & Field child-theme exercise
+# VELORA child-theme exercise
 
 A small, original WordPress theme customization: a palette, global colors, accessible button focus, and child-style enqueue. This does not integrate the storefront with WooCommerce or claim WordPress development experience.
 
